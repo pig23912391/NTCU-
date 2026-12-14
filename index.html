@@ -37,20 +37,24 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .snap-slide { min-height: calc(100vh - 52px); position: relative; }
-    .reveal { opacity: 0; transform: translateY(36px) scale(.97); filter: blur(4px);
-      transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1), filter .7s; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px) scale(.97);
+      filter: blur(4px);
+      transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1), filter .7s;
+    }
     .reveal.from-left { transform: translateX(-48px); }
     .reveal.from-right { transform: translateX(48px); }
     .reveal.in { opacity: 1; transform: none; filter: none; }
     .scroll-card { will-change: transform, opacity; }
     .step-active { outline: 3px solid #f59e0b; outline-offset: 2px; transform: translateX(6px); transition: all .3s; }
     #slide-8 .space-y-2 > button { transition: all .3s; }
-    .hero-blob { position:absolute; border-radius:9999px; filter: blur(60px); opacity:.35; pointer-events:none; }
-    .step-dots span { width:8px;height:8px;border-radius:9999px;background:#cbd5e1;display:inline-block;transition:all .3s; }
-    .step-dots span.on { background:#f59e0b; width:22px; }
+    .hero-blob { position: absolute; border-radius: 9999px; filter: blur(60px); opacity: .35; pointer-events: none; }
+    .step-dots span { width: 8px; height: 8px; border-radius: 9999px; background: #cbd5e1; display: inline-block; transition: all .3s; }
+    .step-dots span.on { background: #f59e0b; width: 22px; }
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity:1 !important; transform:none !important; filter:none !important; transition:none; }
-      .scroll-card { transform:none !important; opacity:1 !important; }
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none; }
+      .scroll-card { transform: none !important; opacity: 1 !important; }
     }
 
     @keyframes bounceSoft {
@@ -75,12 +79,13 @@
           揪
         </button>
         <div class="leading-tight">
-          <div class="text-xs font-black text-slate-900">麗文校園書局 OMO 提案</div>
-          <div id="headerSubStatus" class="text-[10px] text-liwen-700 font-bold">總覽封面｜往下滑進入 Part 1</div>
+          <div class="text-xs font-black text-slate-900">麗文校園學習服務平台</div>
+          <div id="headerSubStatus" class="text-[10px] text-liwen-700 font-bold">總覽與策略藍圖｜往下滑進入 Part 1</div>
         </div>
       </div>
 
       <div class="flex items-center gap-1 bg-liwen-50 border border-liwen-200/80 p-0.5 rounded-xl text-[10px] sm:text-xs font-bold">
+        <button onclick="goToSlide(0)" id="navPill-0" class="px-2 py-1 rounded-lg bg-liwen-600 text-white shadow-xs transition cursor-pointer">藍圖總覽</button>
         <button onclick="goToSlide(1)" id="navPill-1" class="px-2 py-1 rounded-lg text-liwen-800 hover:bg-white transition cursor-pointer">Part 1 選書人</button>
         <button onclick="goToSlide(4)" id="navPill-2" class="px-2 py-1 rounded-lg text-liwen-800 hover:bg-white transition cursor-pointer">Part 2 系學會</button>
         <button onclick="goToSlide(7)" id="navPill-3" class="px-2 py-1 rounded-lg text-liwen-800 hover:bg-white transition cursor-pointer">Part 3 App 2.0</button>
@@ -90,7 +95,7 @@
 
   <!-- 右側快速跳頁圓點 -->
   <div class="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-1.5 bg-white/90 backdrop-blur-md p-1.5 rounded-full border border-liwen-200 shadow-md">
-    <button onclick="goToSlide(0)" id="sideDot-0" title="封面總覽" class="w-2.5 h-4 rounded-full bg-liwen-600 transition-all cursor-pointer"></button>
+    <button onclick="goToSlide(0)" id="sideDot-0" title="藍圖總覽" class="w-2.5 h-4 rounded-full bg-liwen-600 transition-all cursor-pointer"></button>
     <button onclick="goToSlide(1)" id="sideDot-1" title="Part 1-1" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all cursor-pointer"></button>
     <button onclick="goToSlide(2)" id="sideDot-2" title="Part 1-2" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all cursor-pointer"></button>
     <button onclick="goToSlide(3)" id="sideDot-3" title="Part 1-3" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all cursor-pointer"></button>
@@ -101,38 +106,87 @@
     <button onclick="goToSlide(8)" id="sideDot-8" title="Part 3-2" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all cursor-pointer"></button>
   </div>
 
-  <!-- Slide 0: 總覽封面 -->
-  <section id="slide-0" data-slide="0" data-part="0" data-label="往下滑：Part 1 步驟 1/3" class="snap-slide flex flex-col justify-center bg-gradient-to-br from-liwen-800 via-liwen-700 to-liwen-600 text-white px-4 py-8 overflow-hidden">
+  <!-- Slide 0: 總覽封面 ＋ 四大策略藍圖燈箱檢視器（圖 1 ~ 圖 4） -->
+  <section id="slide-0" data-slide="0" data-part="0" data-label="往下滑：Part 1 步驟 1/3" class="snap-slide flex flex-col justify-center bg-gradient-to-br from-liwen-900 via-liwen-800 to-liwen-600 text-white px-4 py-8 overflow-hidden">
     <div class="hero-blob w-72 h-72 bg-amber-400 -top-10 -left-10" data-parallax="0.35"></div>
     <div class="hero-blob w-96 h-96 bg-liwen-400 bottom-0 right-0" data-parallax="-0.25"></div>
-    <div class="max-w-4xl mx-auto w-full space-y-5 relative" data-parallax="0.12" id="heroInner">
+    <div class="max-w-5xl mx-auto w-full space-y-5 relative" data-parallax="0.12" id="heroInner">
       <div class="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold">
         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
-        <span>全國服務創新競賽｜全螢幕互動流程展示（共 3 Part・8 個流程步驟）</span>
+        <span>2026 InnoConnect+ 全國服務創新跨界共創大賽｜互動式原型展示</span>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-black leading-snug">
-        不拆書架、不受門市坪數限制：<br />
-        從「門市學長姐選書人」到「App 2.0 數位閉環」
-      </h1>
-      <p class="text-xs sm:text-sm text-liwen-50 max-w-2xl leading-relaxed">
-        往下滑動即可依序切換各個流程畫面：先看<strong>Part 1 門市學長姐選書人</strong>，再銜接<strong>Part 2 系學會迎新團體推薦碼</strong>，最後進入<strong>Part 3 麗文校園通 App 2.0</strong>解說與實機滑動操作。
-      </p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-        <button onclick="goToSlide(1)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-4 transition cursor-pointer">
-          <div class="text-xs font-black text-amber-300">PART 01｜3 步驟</div>
-          <div class="text-sm sm:text-base font-black mt-1">門市學長姐選書人</div>
-          <p class="text-[11px] text-liwen-100 mt-1">胸前小型識別牌、主動問書推薦、壁掛觸控面板與掃碼綁定。</p>
-        </button>
-        <button onclick="goToSlide(4)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-4 transition cursor-pointer">
-          <div class="text-xs font-black text-amber-300">PART 02｜3 步驟</div>
-          <div class="text-sm sm:text-base font-black mt-1">系學會迎新團體碼</div>
-          <p class="text-[11px] text-liwen-100 mt-1">迎新茶會推廣，新生滿 $399 折 $30，回饋點數累積為系學會採購基金。</p>
-        </button>
-        <button onclick="goToSlide(7)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-4 transition cursor-pointer">
-          <div class="text-xs font-black text-amber-300">PART 03｜2 步驟</div>
-          <div class="text-sm sm:text-base font-black mt-1">App 2.0 架構與實機</div>
-          <p class="text-[11px] text-liwen-100 mt-1">四語系切換、首頁推薦碼入口、25 店平日預約、1元=1點｜300點=$1。</p>
-        </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <!-- 左側：願景定位與三大執行軸線 -->
+        <div class="lg:col-span-7 space-y-4">
+          <h1 class="text-2xl sm:text-3xl font-black leading-snug">
+            從校園書局到大學生四年學習陪伴平台：<br />
+            <span class="text-amber-300">出版 × 經銷 × 門市 × 電商</span> OMO 整合
+          </h1>
+          <p class="text-xs sm:text-sm text-liwen-50 leading-relaxed">
+            不搬動書架、不強制增設座位，以大一新生首次購書為起點，串聯學長姐同儕信任、系學會迎新合作與麗文校園通 App 2.0，打造陪伴大學生四年的知識服務入口。
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <button onclick="goToSlide(1)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-3.5 transition cursor-pointer">
+              <div class="text-[11px] font-black text-amber-300">PART 01｜3 步驟</div>
+              <div class="text-sm font-black mt-0.5">門市學長姐選書人</div>
+              <p class="text-[11px] text-liwen-100 mt-1">胸前小識別牌、主動問書、壁掛觸控面板與掃碼綁定。</p>
+            </button>
+            <button onclick="goToSlide(4)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-3.5 transition cursor-pointer">
+              <div class="text-[11px] font-black text-amber-300">PART 02｜3 步驟</div>
+              <div class="text-sm font-black mt-0.5">系學會迎新團體碼</div>
+              <p class="text-[11px] text-liwen-100 mt-1">迎新茶會推廣，新生滿 $399 折 $30，回饋入採購基金。</p>
+            </button>
+            <button onclick="goToSlide(7)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-3.5 transition cursor-pointer">
+              <div class="text-[11px] font-black text-amber-300">PART 03｜2 步驟</div>
+              <div class="text-sm font-black mt-0.5">App 2.0 架構與實機</div>
+              <p class="text-[11px] text-liwen-100 mt-1">四語系切換、首頁推薦碼、25 店平日預約、點數折抵。</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側：四大策略藍圖資訊圖卡切換與放大器（整合圖 1 ~ 圖 4） -->
+        <div class="lg:col-span-5 bg-white/12 backdrop-blur-md border border-white/25 rounded-3xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-amber-300 flex items-center gap-1">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+              策略藍圖與生態系圖卡（點擊可放大）
+            </span>
+            <span id="blueprintCounter" class="text-[10px] font-bold text-liwen-100">1 / 4</span>
+          </div>
+
+          <!-- 四分頁切換按鈕 -->
+          <div class="grid grid-cols-4 gap-1 text-[10px] font-black">
+            <button onclick="switchBlueprint(0)" id="bpTab-0" class="py-1.5 px-1 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer truncate">① 資源整合</button>
+            <button onclick="switchBlueprint(1)" id="bpTab-1" class="py-1.5 px-1 rounded-lg bg-white/10 text-white hover:bg-white/20 transition cursor-pointer truncate">② 四年旅程</button>
+            <button onclick="switchBlueprint(2)" id="bpTab-2" class="py-1.5 px-1 rounded-lg bg-white/10 text-white hover:bg-white/20 transition cursor-pointer truncate">③ 人物誌</button>
+            <button onclick="switchBlueprint(3)" id="bpTab-3" class="py-1.5 px-1 rounded-lg bg-white/10 text-white hover:bg-white/20 transition cursor-pointer truncate">④ 生態系</button>
+          </div>
+
+          <!-- 預覽圖框（點擊開啟高清燈箱） -->
+          <div onclick="openLightboxCurrent()" class="group relative bg-white rounded-2xl overflow-hidden border-2 border-white/40 cursor-zoom-in h-[270px] flex items-center justify-center">
+            <img
+              id="blueprintImg"
+              src="麗文校園學習生態整合圖-1.png"
+              alt="麗文企業資源整合圖"
+              class="w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]"
+              onerror="this.classList.add('hidden'); document.getElementById('bpFallback').classList.remove('hidden');"
+            />
+            <div id="bpFallback" class="hidden p-4 text-center text-slate-700 text-xs space-y-1">
+              <div class="font-black text-liwen-800" id="bpFallbackTitle">麗文企業資源整合圖</div>
+              <div class="text-[11px] text-slate-500" id="bpFallbackFile">請將圖檔置於同資料夾：麗文校園學習生態整合圖-1.png</div>
+            </div>
+            <div class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+              <i data-lucide="maximize-2" class="w-3 h-3 text-amber-300"></i>
+              <span>點擊放大看細節</span>
+            </div>
+          </div>
+
+          <div id="blueprintCaption" class="text-[11px] text-liwen-50 leading-snug">
+            <strong>① 企業資源整合圖：</strong>串聯出版（內容）、經銷（供應）、門市（場域）與電商（數位），打造一站式校園學習服務平台。
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -145,7 +199,6 @@
           <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">PART 01｜步驟 1 / 3</span>
           <h2 class="text-sm sm:text-base font-black">門市學長姐選書人：胸前小型識別牌 × 主動詢問推薦</h2>
         </div>
-        
       </div>
       <div class="relative min-h-[640px]">
         <div class="absolute inset-0 pointer-events-none overflow-hidden">
@@ -154,26 +207,31 @@
           <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-white/55 to-white/90"></div>
         </div>
         <div class="relative p-5 pt-6 space-y-4">
-          <div class="text-[11px] font-black text-liwen-700 tracking-wide">店內走動式服務流程 ↓</div>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-black text-liwen-700 tracking-wide">店內走動式服務流程 ↓</span>
+            <button onclick="openLightbox('image_fecf09.jpg', '門市學長姐選書人與雙語選書人現場實景')" class="text-[10px] font-black bg-liwen-100 hover:bg-liwen-200 text-liwen-900 px-2.5 py-1 rounded-full cursor-pointer">
+              🔍 檢視實景原圖
+            </button>
+          </div>
           <div class="flex gap-3 items-start">
             <div class="shrink-0 w-9 h-9 rounded-full bg-liwen-700 text-white font-black flex items-center justify-center shadow">1</div>
-            <div class="bg-white/80 border border-liwen-200 rounded-xl p-3.5 flex-1 backdrop-blur-sm shadow-sm">
+            <div class="bg-white/85 border border-liwen-200 rounded-xl p-3.5 flex-1 backdrop-blur-sm shadow-sm">
               <div class="font-black text-liwen-950">胸前小型識別牌</div>
-              <p class="text-xs text-slate-700 mt-1 leading-relaxed">學長姐只在胸前配戴輕巧識別牌在店內走動，不設固定桌椅，不增加正職店員與門市空間負擔。</p>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">學長姐只在胸前配戴輕巧識別牌在店內走動，不搬動書架、不設固定桌椅，不增加正職店員與門市空間負擔。</p>
             </div>
           </div>
           <div class="flex gap-3 items-start">
             <div class="shrink-0 w-9 h-9 rounded-full bg-liwen-700 text-white font-black flex items-center justify-center shadow">2</div>
-            <div class="bg-amber-50/85 border border-amber-200 rounded-xl p-3.5 flex-1 backdrop-blur-sm shadow-sm">
+            <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-3.5 flex-1 backdrop-blur-sm shadow-sm">
               <div class="font-black text-amber-950">面對面問需求、給建議</div>
-              <p class="text-xs text-slate-700 mt-1 leading-relaxed">看到新生在書架前找書時主動詢問課程或閱讀需求，分享哪本書實用、哪本書容易踩雷，建立信任感。</p>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">看到新生在書架前找書時主動詢問課程或閱讀需求，幫忙確認教師指定版次、分享避雷經驗，先建立信任感。</p>
             </div>
           </div>
           <div class="flex gap-3 items-start">
             <div class="shrink-0 w-9 h-9 rounded-full bg-liwen-700 text-white font-black flex items-center justify-center shadow">3</div>
-            <div class="bg-white/80 border border-liwen-200 rounded-xl p-3.5 flex-1 backdrop-blur-sm shadow-sm">
+            <div class="bg-white/85 border border-liwen-200 rounded-xl p-3.5 flex-1 backdrop-blur-sm shadow-sm">
               <div class="font-black text-liwen-950">越／印雙語選書人</div>
-              <p class="text-xs text-slate-700 mt-1 leading-relaxed">針對外籍生比例高的校區（如朝陽、崑山、正修），安排會越南語或印尼語的學長姐協助挑書與溝通。</p>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">針對外籍生比例高的校區（如朝陽、崑山、正修），安排會越南語或印尼語的學長姐協助挑書與多語導引。</p>
             </div>
           </div>
           <div class="text-center text-[11px] text-liwen-800 font-bold pt-1">不擺共享桌・不強綁 3C・全台 25 店皆可做</div>
@@ -188,27 +246,26 @@
       <div class="bg-liwen-700 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">PART 01｜步驟 2 / 3</span>
-          <h2 class="text-sm sm:text-base font-black">門市壁掛觸控面板：語言切換 × 課程查書 × 團購數量顯示</h2>
+          <h2 class="text-sm sm:text-base font-black">門市壁掛觸控面板（選配）：語言切換 × 課程查書 × 團購數量顯示</h2>
         </div>
-        <span class="text-[11px] text-liwen-100">老師可直接在螢幕上實際操作</span>
+        <span class="text-[11px] text-liwen-100">評審可直接在螢幕上實際操作</span>
       </div>
       <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center relative">
-        <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
-          <img src="kiosk_bg.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25 saturate-75" style="-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 25%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 25%,#000 70%,transparent 100%)" onerror="this.style.display='none';" />
-          <div class="absolute inset-0 bg-gradient-to-b from-white/60 via-white/30 to-white/70"></div>
-        </div>
         <div class="lg:col-span-12 order-2 relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-          <img
-            src="image_fecf45.jpg"
-            alt="門市壁掛觸控面板使用情境圖"
-            class="w-full max-h-[210px] object-contain mx-auto rounded-2xl border border-liwen-100 bg-liwen-50/40"
-            onerror="this.style.display='none';"
-          />
+          <div onclick="openLightbox('image_fecf45.jpg', '門市壁掛觸控面板使用情境圖')" class="cursor-zoom-in relative group">
+            <img
+              src="image_fecf45.jpg"
+              alt="門市壁掛觸控面板使用情境圖"
+              class="w-full max-h-[210px] object-contain mx-auto rounded-2xl border border-liwen-100 bg-liwen-50/40"
+              onerror="this.style.display='none';"
+            />
+            <span class="absolute bottom-2 right-2 bg-slate-900/75 text-white text-[10px] px-2 py-0.5 rounded-full">點擊放大情境圖</span>
+          </div>
           <div class="text-xs text-slate-700 bg-liwen-50/70 border border-liwen-200 rounded-xl p-3 space-y-1">
-            <div class="font-black text-liwen-950">觸控面板必放三大核心功能：</div>
+            <div class="font-black text-liwen-950">觸控面板三大核心功能（第二階段選配）：</div>
             <div>1. <strong>四語系切換</strong>（繁中 / EN / 越 / 印）</div>
             <div>2. <strong>課程／老師指定用書與書架位置查詢</strong></div>
-            <div>3. <strong>班級團購即時報名與累積數量顯示</strong></div>
+            <div>3. <strong>班級團購即時報名與累積數量顯示</strong>（首批可先用平板或既有螢幕示範）</div>
           </div>
         </div>
 
@@ -217,8 +274,8 @@
           <div class="bg-slate-900 rounded-[28px] p-2.5 sm:p-3 shadow-2xl border-4 border-slate-700 relative">
             <div id="kx" class="relative bg-[#f6faf9] text-slate-800 rounded-2xl overflow-hidden flex flex-col h-[640px] sm:h-[600px] select-none"></div>
             <div class="flex items-center justify-between px-3 pt-2 text-[10px] text-slate-400">
-              <span>📍 麗文校園書局｜門市壁掛 55 吋觸控螢幕（真實操作示範）</span>
-              <span>老師可直接點選、切換語言、報名活動、查書與跟團｜60 秒無操作自動回到待機畫面</span>
+              <span>📍 麗文校園書局｜門市壁掛觸控螢幕（真實操作示範）</span>
+              <span>可直接點選切換語言、報名活動、查書與跟團｜60 秒無操作自動回到待機畫面</span>
             </div>
           </div>
         </div>
@@ -232,23 +289,23 @@
       <div class="bg-liwen-800 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">PART 01｜步驟 3 / 3</span>
-          <h2 class="text-sm sm:text-base font-black">推薦回饋規則：消費 1 元 = 1 點｜300 點 = NT$ 1 與滿額保護</h2>
+          <h2 class="text-sm sm:text-base font-black">推薦回饋規則：消費 1 元 = 1 點｜300 點 = NT$ 1 與毛利保護</h2>
         </div>
-        <span class="text-[11px] text-amber-300 font-bold">避免無條件送 $50 造成倒賠</span>
+        <span class="text-[11px] text-amber-300 font-bold">單層直接推薦・依品類毛利核算</span>
       </div>
       <div class="p-4 sm:p-6 space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-4">
-            <div class="font-black text-liwen-950 text-sm">日常消費積點</div>
-            <p class="text-slate-700 mt-1.5 leading-relaxed">每消費 <strong>1 元 = 1 點</strong>，累積達 <strong>300 點 = NT$ 1</strong> 可折抵消費，低成本養成長期黏著度。</p>
+            <div class="font-black text-liwen-950 text-sm">日常消費積點（App 會員）</div>
+            <p class="text-slate-700 mt-1.5 leading-relaxed">每消費 <strong>NT$ 1 = 1 點</strong>，累積達 <strong>300 點 = NT$ 1</strong> 可折抵消費（校園購網站積分維持既有規則並行不衝突）。</p>
           </div>
           <div class="bg-amber-50/80 border border-amber-300 rounded-2xl p-4">
             <div class="font-black text-amber-950 text-sm">一般圖書／文具（滿 $399）</div>
-            <p class="text-slate-700 mt-1.5 leading-relaxed">新客首購滿 $399 <strong>現折 $30</strong>，推薦人獲 <strong>6,000 點（= $20）</strong>；以 $399 × 28% 毛利計仍維持正毛利。</p>
+            <p class="text-slate-700 mt-1.5 leading-relaxed">新客首購滿 $399 <strong>現折 $30</strong>，推薦人獲 <strong>6,000 點（約 NT$ 20）</strong>；訂單毛利率需高於約 12.5% 以確保正毛利。</p>
           </div>
           <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-4">
             <div class="font-black text-liwen-950 text-sm">高單價 3C 教育專案（滿萬）</div>
-            <p class="text-slate-700 mt-1.5 leading-relaxed">筆電／平板滿 $10,000 <strong>現折 $100</strong>，推薦人獲 <strong>15,000 點（= $50）</strong>，兼顧高單價誘因與毛利空間。</p>
+            <p class="text-slate-700 mt-1.5 leading-relaxed">筆電／平板滿 $10,000 <strong>現折 $100</strong>，推薦人獲 <strong>15,000 點（約 NT$ 50）</strong>，僅回饋直接推薦一層且過退貨期入帳。</p>
           </div>
         </div>
 
@@ -271,9 +328,8 @@
       <div class="bg-amber-600 text-white px-5 py-4 flex flex-col items-start gap-2">
         <div class="flex items-center gap-2">
           <span class="bg-white text-amber-900 text-[10px] font-black px-2 py-0.5 rounded">PART 02｜步驟 1 / 3</span>
-          <h2 class="text-sm sm:text-base font-black">系學會迎新茶會推廣：不進正式課堂・10 分鐘分享團體推薦碼</h2>
+          <h2 class="text-sm sm:text-base font-black">系學會迎新茶會推廣：不進正式課堂・10–20 分鐘分享團體推薦碼</h2>
         </div>
-        
       </div>
       <div class="relative min-h-[640px]">
         <div class="absolute inset-0 pointer-events-none overflow-hidden">
@@ -282,42 +338,68 @@
           <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-white/55 to-white/90"></div>
         </div>
         <div class="relative p-5 pt-6 space-y-4">
-          <div class="text-[11px] font-black text-amber-700 tracking-wide">迎新茶會 10 分鐘流程 ↓</div>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-black text-amber-700 tracking-wide">迎新茶會分享流程 ↓</span>
+            <button onclick="openLightbox('image_fecf60.jpg', '系學會迎新茶會推廣團體推薦碼實景')" class="text-[10px] font-black bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-full cursor-pointer">
+              🔍 檢視實景原圖
+            </button>
+          </div>
           <div class="flex gap-3 items-start"><div class="shrink-0 w-9 h-9 rounded-full bg-amber-600 text-white font-black flex items-center justify-center shadow">1</div>
-            <div class="flex-1 bg-white/85 backdrop-blur-sm border border-amber-200 rounded-xl p-3.5 shadow-sm"><div class="font-black text-amber-950 text-sm">不進正式課堂</div><p class="text-xs text-slate-700 mt-1 leading-relaxed">在系學會迎新茶會或新生說明會尾聲進行，校方合規，一次鎖定全系新生。</p></div></div>
+            <div class="flex-1 bg-white/85 backdrop-blur-sm border border-amber-200 rounded-xl p-3.5 shadow-sm"><div class="font-black text-amber-950 text-sm">迎新贊助換取合規場合</div><p class="text-xs text-slate-700 mt-1 leading-relaxed">提供每系上限 NT$2,000 實物或活動用品贊助，於迎新茶會尾聲進行，不打擾正式課堂教學。</p></div></div>
           <div class="flex gap-3 items-start"><div class="shrink-0 w-9 h-9 rounded-full bg-amber-600 text-white font-black flex items-center justify-center shadow">2</div>
-            <div class="flex-1 bg-white/85 backdrop-blur-sm border border-amber-200 rounded-xl p-3.5 shadow-sm"><div class="font-black text-amber-950 text-sm">學長姐介紹購書與省錢方式</div><p class="text-xs text-slate-700 mt-1 leading-relaxed">由學長姐幹部分享開學購書與省錢方式，並展示<strong>系學會專屬推薦碼（如 <code>CYUT-IM-2026</code>）</strong>。</p></div></div>
+            <div class="flex-1 bg-white/85 backdrop-blur-sm border border-amber-200 rounded-xl p-3.5 shadow-sm"><div class="font-black text-amber-950 text-sm">學長姐介紹正確書單與買法</div><p class="text-xs text-slate-700 mt-1 leading-relaxed">由學長姐幹部分享開學購書與省錢方式，展示<strong>系學會專屬推薦碼（如 <code>CYUT-IM-2026</code>）</strong>。</p></div></div>
           <div class="flex gap-3 items-start"><div class="shrink-0 w-9 h-9 rounded-full bg-amber-600 text-white font-black flex items-center justify-center shadow">3</div>
-            <div class="flex-1 bg-amber-50/90 backdrop-blur-sm border border-amber-300 rounded-xl p-3.5 shadow-sm"><div class="font-black text-amber-950 text-sm">現場掃碼綁定，享首購折抵</div><p class="text-xs text-slate-700 mt-1 leading-relaxed">新生當場掃碼即可綁定推薦關係，並享有首購折抵。</p></div></div>
-          <div class="text-center text-[11px] text-amber-800 font-bold pt-1">校方合規・一次鎖定全系新生</div>
+            <div class="flex-1 bg-amber-50/90 backdrop-blur-sm border border-amber-300 rounded-xl p-3.5 shadow-sm"><div class="font-black text-amber-950 text-sm">現場掃碼註冊並綁定推薦碼</div><p class="text-xs text-slate-700 mt-1 leading-relaxed">新生當場掃碼自主註冊（系所為自願填寫），首購滿 $399 現折 $30，回饋自動累積為系上採購基金。</p></div></div>
+          <div class="text-center text-[11px] text-amber-800 font-bold pt-1">校方合規・幹部不經手現金・一次鎖定全系新生</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Slide 5: Part 2 步驟 2/3 -->
+  <!-- Slide 5: Part 2 步驟 2/3（整合圖 5：全民校園大使與系學會合作機制） -->
   <section id="slide-5" data-slide="5" data-part="2" data-label="往下滑：Part 2 步驟 3/3" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-4 py-6">
     <div class="bg-white rounded-3xl shadow-sm border border-amber-200 overflow-hidden">
       <div class="bg-amber-600 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="bg-white text-amber-900 text-[10px] font-black px-2 py-0.5 rounded">PART 02｜步驟 2 / 3</span>
-          <h2 class="text-sm sm:text-base font-black">系學會推薦碼運作：全系新生購書與 3C 回饋匯入採購基金</h2>
+          <h2 class="text-sm sm:text-base font-black">全民校園大使制度 × 系學會採購基金運作機制</h2>
         </div>
-        <span class="text-[11px] text-amber-100">點數入專戶・免幹部墊錢與繁瑣報帳</span>
+        <span class="text-[11px] text-amber-100">點數入專戶・無多層分潤・不發放現金</span>
       </div>
-      <div class="p-4 sm:p-6 space-y-4 text-xs">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-4">
-            <div class="font-black text-liwen-950 text-sm">1. 新生掃碼下單享優惠</div>
-            <p class="text-slate-700 mt-1.5 leading-relaxed">全系新生透過系學會推薦碼買參考書、文具或 3C，滿 $399 折 $30（3C 滿萬折 $100），並享消費 1 元 = 1 點。</p>
+      <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center text-xs">
+        <!-- 左側：圖 5 資訊圖卡縮圖（點擊放大） -->
+        <div class="lg:col-span-5">
+          <div onclick="openLightbox('全民校園大使制度資訊圖卡-5.png', '全民校園大使制度與系學會合作機制圖卡')" class="group relative bg-amber-50/50 border-2 border-amber-200 rounded-2xl overflow-hidden cursor-zoom-in h-[340px] flex items-center justify-center">
+            <img
+              src="全民校園大使制度資訊圖卡-5.png"
+              alt="全民校園大使制度資訊圖卡"
+              class="w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden p-4 text-center text-slate-600 space-y-1">
+              <div class="font-black text-amber-900">全民校園大使制度資訊圖卡</div>
+              <div class="text-[11px]">請確認同資料夾內有：全民校園大使制度資訊圖卡-5.png</div>
+            </div>
+            <div class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+              <i data-lucide="maximize-2" class="w-3 h-3 text-amber-300"></i>
+              <span>點擊放大檢視制度圖卡</span>
+            </div>
           </div>
-          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4">
-            <div class="font-black text-amber-950 text-sm">2. 回饋自動累積為「採購基金」</div>
-            <p class="text-slate-700 mt-1.5 leading-relaxed">每筆滿額回饋點數（300 點 = NT$ 1）自動匯入<strong>系學會專屬採購基金帳號</strong>，幹部無須經手現金，帳目清楚透明。</p>
+        </div>
+
+        <!-- 右側：三層機制與合規重點 -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-3.5">
+            <div class="font-black text-liwen-950 text-sm">1. 人人都是大使（含外校生與境外生）</div>
+            <p class="text-slate-700 mt-1 leading-relaxed">免加入費、不需先消費即可取得個人推薦碼；僅計算「直接推薦一層」且過退貨期才發放點數，排除自推與多層傳銷疑慮。</p>
           </div>
-          <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-4">
-            <div class="font-black text-liwen-950 text-sm">3. 基金 100% 回流麗文門市</div>
-            <p class="text-slate-700 mt-1.5 leading-relaxed">系學會累積的採購基金只能在麗文門市或線上商城折抵商品，不會造成現金流失，同時帶動社團大宗採購。</p>
+          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5">
+            <div class="font-black text-amber-950 text-sm">2. 回饋自動累積為「系學會採購基金」</div>
+            <p class="text-slate-700 mt-1 leading-relaxed">新生透過系學會推薦碼買書或 3C，每筆滿額回饋 6,000 點（約 NT$20）自動匯入<strong>系學會專屬採購基金帳號</strong>，幹部不經手現金。</p>
+          </div>
+          <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-3.5">
+            <div class="font-black text-liwen-950 text-sm">3. 基金 100% 回流麗文體系內循環</div>
+            <p class="text-slate-700 mt-1 leading-relaxed">採購基金僅限於麗文門市或線上商城折抵商品（設有每學期上限），不轉現金，帶動社團大宗物資採購。</p>
           </div>
         </div>
       </div>
@@ -330,15 +412,15 @@
       <div class="bg-amber-600 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="bg-white text-amber-900 text-[10px] font-black px-2 py-0.5 rounded">PART 02｜步驟 3 / 3</span>
-          <h2 class="text-sm sm:text-base font-black">系學會「採購基金」是什麼？如何試算與用在哪些地方？</h2>
+          <h2 class="text-sm sm:text-base font-black">系學會「採購基金」互動試算與四大門市兌換用途</h2>
         </div>
-        <span class="text-[11px] text-amber-100">300 點 = NT$ 1</span>
+        <span class="text-[11px] text-amber-100">300 點 = NT$ 1（情境試算示範）</span>
       </div>
       <div class="p-4 sm:p-6 space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-5 bg-liwen-800 text-white rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold">拖動調整新生人數</span>
+              <span class="font-bold">拖動調整符合首購新生人數</span>
               <span id="clubStudentCountBadge" class="font-black text-amber-300">150 位新生</span>
             </div>
             <input type="range" id="clubStudentSlider" min="50" max="300" step="10" value="150" oninput="updateClubFundCalc(this.value)" class="w-full accent-amber-400 cursor-pointer" />
@@ -353,6 +435,7 @@
                 <div id="calcClubFundPts" class="text-[10px] text-liwen-200">900,000 點</div>
               </div>
             </div>
+            <p class="text-[10px] text-liwen-200">※ 註：此為假設全數符合首購條件之情境試算示範，實際上限依麗文核定為準。</p>
           </div>
 
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
@@ -394,27 +477,27 @@
       <div class="bg-liwen-800 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">PART 03｜步驟 1 / 2</span>
-          <h2 class="text-sm sm:text-base font-black">麗文校園通 App 2.0 四大改版重點解說</h2>
+          <h2 class="text-sm sm:text-base font-black">麗文校園通 App 2.0 四大微創改版重點解說</h2>
         </div>
-        <span class="text-[11px] text-liwen-100">微創調整・串接既有系統</span>
+        <span class="text-[11px] text-liwen-100">優先沿用既有系統・不重寫底層架構</span>
       </div>
       <div class="p-4 sm:p-6 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
             <div class="font-black text-amber-950 text-sm">1. 首頁直通「選書人推薦碼」</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">把原本藏在網頁版深處的推薦功能拉到 App 首頁第一格，可一鍵切換個人碼與系學會基金碼。</p>
+            <p class="text-slate-700 mt-1 leading-relaxed">把推薦功能拉到 App 首頁第一格，不限校註冊（支援外校生朋友），可一鍵切換個人碼與系學會基金碼。</p>
           </div>
           <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-4">
-            <div class="font-black text-liwen-950 text-sm">2. 四語系一鍵切換</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">支援繁體中文、English、Tiếng Việt（越南語）、Bahasa（印尼語），降低外籍生使用門檻。</p>
+            <div class="font-black text-liwen-950 text-sm">2. 四語系一鍵切換（AI 翻譯＋母語校對）</div>
+            <p class="text-slate-700 mt-1 leading-relaxed">支援繁體中文、English、Tiếng Việt（越南語）、Bahasa（印尼語），降低全台逾 12 萬境外生使用門檻。</p>
           </div>
           <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-4">
-            <div class="font-black text-liwen-950 text-sm">3. 全台 25 校門市＋平日預約</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">列出全台 25 間麗文校園門市，日期選單自動排除六日，僅開放未來一週平日離峰時段預約。</p>
+            <div class="font-black text-liwen-950 text-sm">3. 全台 25 校門市＋平日離峰預約</div>
+            <p class="text-slate-700 mt-1 leading-relaxed">列出全台 25 間麗文校園門市，日期選單自動排除週六日，僅開放平日離峰時段預約駐點學長姐選書諮詢。</p>
           </div>
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
             <div class="font-black text-amber-950 text-sm">4. 消費 1 元 = 1 點｜300 點 = NT$ 1</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">首頁加入「學長姐選書」與「社團/系學會」分頁，選物車可自動計算消費積點與滿 $399 折 $30。</p>
+            <p class="text-slate-700 mt-1 leading-relaxed">首頁加入「學長姐選書」與「系學會/社團」分頁，選物車自動計算消費積點與滿 $399 折 $30（3C 滿萬折 $100）。</p>
           </div>
         </div>
         <div class="flex justify-center pt-1">
@@ -442,7 +525,7 @@
             ① 打開「選書人推薦碼」並模擬好友成交
           </button>
           <button onclick="openReferralModal(); setRefType('club');" class="w-full text-left p-2.5 rounded-xl bg-liwen-50 hover:bg-liwen-100 border border-liwen-200 font-bold text-liwen-950 cursor-pointer">
-            ② 切換「系學會/社團採購基金碼」
+            ② 切換「系學會／社團採購基金碼」
           </button>
           <button onclick="openBookingModal('學長姐一對一選書諮詢');" class="w-full text-left p-2.5 rounded-xl bg-liwen-50 hover:bg-liwen-100 border border-liwen-200 font-bold text-liwen-950 cursor-pointer">
             ③ 測試「25 校門市預約（排除六日）」
@@ -791,6 +874,20 @@
     </div>
   </section>
 
+  <!-- 全螢幕資訊圖卡燈箱 Modal（支援點擊放大瀏覽高解析圖卡） -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-4">
+    <div class="max-w-3xl w-full flex items-center justify-between text-white mb-2" onclick="event.stopPropagation()">
+      <span id="lightboxTitle" class="text-xs sm:text-sm font-black text-amber-300">策略藍圖檢視</span>
+      <button onclick="closeLightbox()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span>關閉預覽</span>
+      </button>
+    </div>
+    <div class="max-w-3xl w-full max-h-[82vh] overflow-y-auto rounded-2xl bg-white p-2 shadow-2xl" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="放大檢視圖卡" class="w-full h-auto rounded-xl mx-auto" />
+    </div>
+  </div>
+
   <!-- 右下角下一步引導按鈕 -->
   <button id="floatingNextBtn" onclick="scrollToNextStage()" class="fixed bottom-3.5 right-3.5 z-40 bg-liwen-800/95 hover:bg-liwen-700 text-white border border-liwen-500/40 px-3.5 py-2 rounded-full shadow-xl flex items-center gap-2 text-xs font-black transition active:scale-95 cursor-pointer">
     <span id="floatingNextLabel">往下滑：Part 1 步驟 1/3</span>
@@ -802,6 +899,82 @@
   <script>
     const totalSlides = 9;
     let currentSlideIdx = 0;
+
+    // 四大策略藍圖資料（對應圖 1 ~ 圖 4）
+    const blueprintSlides = [
+      {
+        file: '麗文校園學習生態整合圖-1.png',
+        title: '① 麗文企業資源整合圖（出版 × 經銷 × 門市 × 電商）',
+        caption: '<strong>① 企業資源整合圖：</strong>串聯出版（內容）、經銷（供應）、門市（場域）與電商（數位），打造一站式校園學習服務平台。'
+      },
+      {
+        file: '麗文大學生四年學習旅程圖-2.png',
+        title: '② 大學生四年學習旅程圖（大一適應 ➔ 大四職涯銜接）',
+        caption: '<strong>② 四年學習旅程圖：</strong>從大一入學選書破冰出發，逐步延伸至專業學習、證照資源與大四職涯轉銜陪伴。'
+      },
+      {
+        file: '大學生人物誌與麗文服務機會-infographic-3.png',
+        title: '③ 大學生人物誌與顧客痛點洞察',
+        caption: '<strong>③ 人物誌與痛點洞察：</strong>針對新鮮探索型（大一）、學習成長型（大二）、國際生（多語需求）與職涯準備型設計差異化服務。'
+      },
+      {
+        file: '麗文校園利害關係人生態系-4.png',
+        title: '④ 麗文校園利害關係人生態系（多方協作共創價值）',
+        caption: '<strong>④ 利害關係人生態系：</strong>以麗文為樞紐，串連學生、學校、出版社、家長、產業與政府資源，形成多方共贏生態圈。'
+      }
+    ];
+    let currentBlueprintIdx = 0;
+
+    window.switchBlueprint = function (idx) {
+      currentBlueprintIdx = idx;
+      const item = blueprintSlides[idx];
+      if (!item) return;
+
+      const img = document.getElementById('blueprintImg');
+      const fallback = document.getElementById('bpFallback');
+      const fbTitle = document.getElementById('bpFallbackTitle');
+      const fbFile = document.getElementById('bpFallbackFile');
+      const cap = document.getElementById('blueprintCaption');
+      const cnt = document.getElementById('blueprintCounter');
+
+      if (img) {
+        img.classList.remove('hidden');
+        img.src = item.file;
+        img.alt = item.title;
+      }
+      if (fallback) fallback.classList.add('hidden');
+      if (fbTitle) fbTitle.textContent = item.title;
+      if (fbFile) fbFile.textContent = `請將圖檔置於同資料夾：${item.file}`;
+      if (cap) cap.innerHTML = item.caption;
+      if (cnt) cnt.textContent = `${idx + 1} / 4`;
+
+      [0, 1, 2, 3].forEach(i => {
+        const tab = document.getElementById(`bpTab-${i}`);
+        if (!tab) return;
+        tab.className = i === idx
+          ? 'py-1.5 px-1 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer truncate'
+          : 'py-1.5 px-1 rounded-lg bg-white/10 text-white hover:bg-white/20 transition cursor-pointer truncate';
+      });
+    };
+
+    window.openLightbox = function (src, title) {
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImg');
+      const tEl = document.getElementById('lightboxTitle');
+      if (img) img.src = src;
+      if (tEl) tEl.textContent = title || '圖卡詳細檢視';
+      if (modal) modal.classList.remove('hidden');
+    };
+
+    window.openLightboxCurrent = function () {
+      const item = blueprintSlides[currentBlueprintIdx];
+      if (item) window.openLightbox(item.file, item.title);
+    };
+
+    window.closeLightbox = function () {
+      const modal = document.getElementById('lightboxModal');
+      if (modal) modal.classList.add('hidden');
+    };
 
     const liwenBranches = [
       '政大店（國立政治大學）', '淡大店（淡江大學）', '中原店（中原大學）', '陽明交大店（國立陽明交通大學）',
@@ -844,27 +1017,10 @@
       if (pCash) pCash.textContent = `約折抵 NT$ ${ntd.toLocaleString()}（300點=$1）`;
     }
 
-    // 滑動進度與區塊追蹤
-    function initScrollytelling() {
-      const slides = document.querySelectorAll('.snap-slide');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const slideIdx = parseInt(entry.target.getAttribute('data-slide') || '0', 10);
-            const partNum = parseInt(entry.target.getAttribute('data-part') || '0', 10);
-            const nextLabel = entry.target.getAttribute('data-label') || '往下滑：下一流程';
-            updateSlideIndicators(slideIdx, partNum, nextLabel);
-          }
-        });
-      }, { threshold: 0.45 });
-
-
-    }
-
     function updateSlideIndicators(slideIdx, partNum, nextLabel) {
       currentSlideIdx = slideIdx;
       const subMap = {
-        0: '總覽封面｜往下滑進入 Part 1',
+        0: '總覽與策略藍圖｜往下滑進入 Part 1',
         1: 'Part 1 門市選書人（步驟 1/3）',
         2: 'Part 1 門市選書人（步驟 2/3）',
         3: 'Part 1 門市選書人（步驟 3/3）',
@@ -877,7 +1033,7 @@
       const subEl = document.getElementById('headerSubStatus');
       if (subEl) subEl.textContent = subMap[slideIdx] || '';
 
-      [1, 2, 3].forEach(p => {
+      [0, 1, 2, 3].forEach(p => {
         const pill = document.getElementById(`navPill-${p}`);
         if (!pill) return;
         if (p === partNum) {
@@ -920,93 +1076,6 @@
       } else {
         window.goToSlide(currentSlideIdx + 1);
       }
-    };
-
-    // 觸控面板互動邏輯
-    const kioskCourseData = {
-      calc: {
-        book: '指定用書：《Calculus 9E 微積分》',
-        shelf: '書架位置：B2 理工區第 3 層｜門市現貨 18 本',
-        price: '團購價 $880',
-        groupName: '資管一甲《微積分》團購進度',
-        count: 27,
-        target: 30
-      },
-      acct: {
-        book: '指定用書：《初級會計學 IFRS 第八版》',
-        shelf: '書架位置：A1 商管區第 2 層｜門市現貨 24 本',
-        price: '團購價 $790',
-        groupName: '財金一乙《初級會計學》團購進度',
-        count: 22,
-        target: 30
-      },
-      mandarin: {
-        book: '指定用書：《實用視聽華語 (一) 雙語註解版》',
-        shelf: '書架位置：C1 國際專區第 1 層｜門市現貨 32 本',
-        price: '團購價 $520',
-        groupName: '國際專班《實用視聽華語》團購進度',
-        count: 19,
-        target: 25
-      }
-    };
-    let currentKioskCourseKey = 'calc';
-
-    window.setKioskLang = function (lang) {
-      ['zh', 'en', 'vi', 'id'].forEach(l => {
-        const btn = document.getElementById(`kLang-${l}`);
-        if (!btn) return;
-        btn.className = l === lang
-          ? 'px-2 py-0.5 rounded bg-liwen-600 text-white cursor-pointer'
-          : 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
-      });
-      const titles = {
-        zh: ['📚 依「系所 / 課程 / 授課老師」查指定用書', '🔥 班級團購即時報名（顯示累積數量）'],
-        en: ['📚 Search Course Textbooks by Professor / Class', '🔥 Live Class Group-Buy Counter (+1 Join)'],
-        vi: ['📚 Tra cứu giáo trình theo Môn học / Giảng viên', '🔥 Đăng ký mua chung theo lớp (Hiển thị số lượng)'],
-        id: ['📚 Cari Buku Kuliah berdasarkan Dosen / Mata Kuliah', '🔥 Pendaftaran Beli Kolektif Kelas (Live Counter)']
-      };
-      const cTitle = document.getElementById('kioskCourseTitle');
-      const gTitle = document.getElementById('kioskGroupTitle');
-      if (cTitle) cTitle.textContent = titles[lang][0];
-      if (gTitle) gTitle.textContent = titles[lang][1];
-    };
-
-    window.updateKioskCourse = function (key) {
-      currentKioskCourseKey = key;
-      const item = kioskCourseData[key];
-      if (!item) return;
-      const el = document.getElementById('kioskBookResult');
-      if (el) {
-        el.innerHTML = `
-          <div>
-            <div class="font-bold text-white">${item.book}</div>
-            <div class="text-[10px] text-amber-300">${item.shelf}</div>
-          </div>
-          <span class="shrink-0 bg-liwen-600 text-white text-[10px] font-black px-2 py-1 rounded">${item.price}</span>
-        `;
-      }
-      renderKioskGroupProgress();
-    };
-
-    function renderKioskGroupProgress() {
-      const item = kioskCourseData[currentKioskCourseKey];
-      if (!item) return;
-      const remain = Math.max(0, item.target - item.count);
-      const pct = Math.min(100, Math.round((item.count / item.target) * 100));
-      const nameEl = document.getElementById('kioskGroupCourseName');
-      const countEl = document.getElementById('kioskGroupCount');
-      const barEl = document.getElementById('kioskGroupBar');
-      if (nameEl) nameEl.innerHTML = `${item.groupName}（還差 <span id="kioskGroupRemain" class="text-amber-300 font-bold">${remain}</span> 本成團）`;
-      if (countEl) countEl.textContent = item.count;
-      if (barEl) barEl.style.width = `${pct}%`;
-    }
-
-    window.incrementKioskGroup = function () {
-      const item = kioskCourseData[currentKioskCourseKey];
-      if (!item) return;
-      item.count += 1;
-      renderKioskGroupProgress();
-      showToast(`已登記團購 +1（目前累積 ${item.count} 本）`);
     };
 
     // 系學會採購基金試算
@@ -1131,7 +1200,6 @@
       showToast(`成交成功！獲得 +${reward.toLocaleString()} 點（= NT$ ${Math.round(reward / 300)}）`);
     };
 
-    // 全台 25 校門市與未來一週平日（排除六日）
     function populateBranchesAndWeekdays() {
       const sel = document.getElementById('bookingBranchSelect');
       if (sel) {
@@ -1273,243 +1341,297 @@
     });
   </script>
 
-<script>
-(function(){
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-  const vh=()=>window.innerHeight;
+  <!-- Scrollytelling 滾動敘事引擎 -->
+  <script>
+  (function(){
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v, a=0, b=1) => Math.min(b, Math.max(a, v));
+    const vh = () => window.innerHeight;
 
-  // 1) 進場揭露（Scroll-triggered reveal，錯開延遲）
-  function setupReveal(){
-    document.querySelectorAll('.snap-slide').forEach(sec=>{
-      if(sec.id==='slide-8') return;
-      const targets = sec.querySelectorAll(':scope .grid > *, :scope img, :scope h1, :scope h2.text-2xl, :scope > div p, :scope .p-4 > p, :scope .bg-gradient-to-r');
-      const seen=new Set(); let i=0;
-      targets.forEach(el=>{
-        if(seen.has(el)||el.closest('#kx')) return; seen.add(el);
-        el.classList.add('reveal');
-        const parentGrid = el.parentElement && el.parentElement.classList.contains('grid');
-        if(parentGrid){ const idx=[...el.parentElement.children].indexOf(el); if(el.parentElement.className.includes('lg:grid-cols-12')) el.classList.add(idx%2?'from-right':'from-left'); el.style.transitionDelay=(idx*110)+'ms'; }
-        else el.style.transitionDelay=(Math.min(i,4)*90)+'ms';
-        i++;
+    function setupReveal(){
+      document.querySelectorAll('.snap-slide').forEach(sec => {
+        if (sec.id === 'slide-8') return;
+        const targets = sec.querySelectorAll(':scope .grid > *, :scope img, :scope h1, :scope h2.text-2xl, :scope > div p, :scope .p-4 > p, :scope .bg-gradient-to-r');
+        const seen = new Set();
+        let i = 0;
+        targets.forEach(el => {
+          if (seen.has(el) || el.closest('#kx')) return;
+          seen.add(el);
+          el.classList.add('reveal');
+          const parentGrid = el.parentElement && el.parentElement.classList.contains('grid');
+          if (parentGrid) {
+            const idx = [...el.parentElement.children].indexOf(el);
+            if (el.parentElement.className.includes('lg:grid-cols-12')) el.classList.add(idx % 2 ? 'from-right' : 'from-left');
+            el.style.transitionDelay = (idx * 110) + 'ms';
+          } else {
+            el.style.transitionDelay = (Math.min(i, 4) * 90) + 'ms';
+          }
+          i++;
+        });
       });
-    });
-    const io=new IntersectionObserver((es)=>{es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');} else if(e.boundingClientRect.top>0){e.target.classList.remove('in');} });},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
-    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  }
-
-  // 2) 滾動驅動：卡片縮放／淡入、視差、進度
-  const cards=[...document.querySelectorAll('.snap-slide:not(#slide-0):not(#slide-8) > .bg-white')];
-  cards.forEach(c=>c.classList.add('scroll-card'));
-  const parallaxEls=[...document.querySelectorAll('[data-parallax]')];
-  const slides=[...document.querySelectorAll('.snap-slide')];
-  const pinSec=document.getElementById('slide-8');
-  const phone=document.getElementById('phoneFrame');
-  const btns=[...document.querySelectorAll('#slide-8 .space-y-2 > button')];
-  const dots=[...document.querySelectorAll('#pinStepDots span')];
-  const cap=document.getElementById('pinCaption');
-  const captions=['▼ 往下滾動開始示範','① 打開「選書人推薦碼」並模擬好友成交','② 切換「系學會／社團採購基金碼」','③ 25 校門市平日預約（排除六日）','④ 線上選物車：300 點 = $1'];
-  let pinStep=-1, lastIdx=-1, ticking=false;
-
-  function applyPinStep(n){
-    if(n===pinStep) return; pinStep=n;
-    closeReferralModal(); closeBookingModal();
-    if(n===0){ switchBottomTab('home'); }
-    if(n===1){ switchBottomTab('home'); openReferralModal(); setRefType('personal'); }
-    if(n===2){ switchBottomTab('home'); openReferralModal(); setRefType('club'); }
-    if(n===3){ switchBottomTab('home'); openBookingModal('學長姐一對一選書諮詢'); }
-    if(n===4){ switchBottomTab('shop'); }
-    btns.forEach((b,i)=>b.classList.toggle('step-active', i===n-1));
-    dots.forEach((d,i)=>d.classList.toggle('on', i===n));
-    if(cap) cap.textContent=captions[n];
-  }
-
-  function onScroll(){
-    const H=vh();
-    // 進度條
-    const doc=document.documentElement.scrollHeight-H;
-    const bar=document.getElementById('scrollProgressBar');
-    if(bar) bar.style.width=(doc>0?clamp(window.scrollY/doc)*100:0)+'%';
-    // 目前頁面指示
-    let idx=0;
-    slides.forEach((s,i)=>{const r=s.getBoundingClientRect(); if(r.top<=H*0.5 && r.bottom>H*0.5) idx=i;});
-    if(idx!==lastIdx){ lastIdx=idx; const s=slides[idx];
-      updateSlideIndicators(parseInt(s.dataset.slide,10),parseInt(s.dataset.part,10),s.dataset.label||'往下滑：下一流程');
-      onEnter(idx);
+      const io = new IntersectionObserver((es) => {
+        es.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('in');
+          else if (e.boundingClientRect.top > 0) e.target.classList.remove('in');
+        });
+      }, { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     }
-    if(!reduce){
-      // 卡片依位置縮放與淡入／淡出
-      cards.forEach(c=>{
-        const r=c.getBoundingClientRect();
-        const center=(r.top+r.height/2)/H;           // 1 = 視窗底, 0 = 頂
-        const d=clamp(Math.abs(center-0.55)/0.75);   // 離中心越遠越小
-        c.style.transform=`translateY(${(center-0.55)*28}px) scale(${1-d*0.07})`;
-        c.style.opacity=String(1-d*0.55);
+
+    const cards = [...document.querySelectorAll('.snap-slide:not(#slide-0):not(#slide-8) > .bg-white')];
+    cards.forEach(c => c.classList.add('scroll-card'));
+    const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+    const slides = [...document.querySelectorAll('.snap-slide')];
+    const pinSec = document.getElementById('slide-8');
+    const phone = document.getElementById('phoneFrame');
+    const btns = [...document.querySelectorAll('#slide-8 .space-y-2 > button')];
+    const dots = [...document.querySelectorAll('#pinStepDots span')];
+    const cap = document.getElementById('pinCaption');
+    const captions = [
+      '▼ 往下滾動開始示範',
+      '① 打開「選書人推薦碼」並模擬好友成交',
+      '② 切換「系學會／社團採購基金碼」',
+      '③ 25 校門市平日預約（排除六日）',
+      '④ 線上選物車：300 點 = $1'
+    ];
+    let pinStep = -1, lastIdx = -1, ticking = false;
+
+    function applyPinStep(n){
+      if (n === pinStep) return;
+      pinStep = n;
+      closeReferralModal();
+      closeBookingModal();
+      if (n === 0) switchBottomTab('home');
+      if (n === 1) { switchBottomTab('home'); openReferralModal(); setRefType('personal'); }
+      if (n === 2) { switchBottomTab('home'); openReferralModal(); setRefType('club'); }
+      if (n === 3) { switchBottomTab('home'); openBookingModal('學長姐一對一選書諮詢'); }
+      if (n === 4) switchBottomTab('shop');
+      btns.forEach((b, i) => b.classList.toggle('step-active', i === n - 1));
+      dots.forEach((d, i) => d.classList.toggle('on', i === n));
+      if (cap) cap.textContent = captions[n];
+    }
+
+    function onScroll(){
+      const H = vh();
+      const doc = document.documentElement.scrollHeight - H;
+      const bar = document.getElementById('scrollProgressBar');
+      if (bar) bar.style.width = (doc > 0 ? clamp(window.scrollY / doc) * 100 : 0) + '%';
+
+      let idx = 0;
+      slides.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        if (r.top <= H * 0.5 && r.bottom > H * 0.5) idx = i;
       });
-      // 視差
-      parallaxEls.forEach(el=>{
-        const k=parseFloat(el.dataset.parallax)||0;
-        el.style.transform=`translateY(${window.scrollY*k*-0.6}px)`;
-      });
-      const hi=document.getElementById('heroInner');
-      if(hi){ hi.style.opacity=String(clamp(1-window.scrollY/(H*0.8))); }
+      if (idx !== lastIdx) {
+        lastIdx = idx;
+        const s = slides[idx];
+        updateSlideIndicators(parseInt(s.dataset.slide, 10), parseInt(s.dataset.part, 10), s.dataset.label || '往下滑：下一流程');
+        onEnter(idx);
+      }
+
+      if (!reduce) {
+        cards.forEach(c => {
+          const r = c.getBoundingClientRect();
+          const center = (r.top + r.height / 2) / H;
+          const d = clamp(Math.abs(center - 0.55) / 0.75);
+          c.style.transform = `translateY(${(center - 0.55) * 28}px) scale(${1 - d * 0.07})`;
+          c.style.opacity = String(1 - d * 0.55);
+        });
+        parallaxEls.forEach(el => {
+          const k = parseFloat(el.dataset.parallax) || 0;
+          el.style.transform = `translateY(${window.scrollY * k * -0.6}px)`;
+        });
+        const hi = document.getElementById('heroInner');
+        if (hi) hi.style.opacity = String(clamp(1 - window.scrollY / (H * 0.8)));
+      }
+
+      if (pinSec) {
+        const r = pinSec.getBoundingClientRect();
+        const total = r.height - H;
+        const p = clamp(-r.top / total);
+        if (r.top < H * 0.5 && r.bottom > H * 0.3) {
+          const n = p < 0.12 ? 0 : p < 0.34 ? 1 : p < 0.54 ? 2 : p < 0.74 ? 3 : 4;
+          applyPinStep(n);
+        } else if (r.top >= H * 0.5 && pinStep !== -1) {
+          closeReferralModal();
+          closeBookingModal();
+          switchBottomTab('home');
+          pinStep = -1;
+          btns.forEach(b => b.classList.remove('step-active'));
+        }
+        if (phone && !reduce) {
+          phone.style.transform = `rotate(${(0.5 - p) * 3}deg) scale(${0.96 + 0.04 * Math.sin(Math.PI * clamp(p * 1.2))})`;
+        }
+      }
+      ticking = false;
     }
-    // 釘住舞台：依捲動進度驅動手機示範
-    if(pinSec){
-      const r=pinSec.getBoundingClientRect();
-      const total=r.height-H;
-      const p=clamp(-r.top/total);
-      if(r.top<H*0.5 && r.bottom>H*0.3){
-        const n = p<0.12?0 : p<0.34?1 : p<0.54?2 : p<0.74?3 : 4;
-        applyPinStep(n);
-      } else if(r.top>=H*0.5 && pinStep!==-1){ closeReferralModal(); closeBookingModal(); switchBottomTab('home'); pinStep=-1; btns.forEach(b=>b.classList.remove('step-active')); }
-      if(phone && !reduce){ phone.style.transform=`rotate(${(0.5-p)*3}deg) scale(${0.96+0.04*Math.sin(Math.PI*clamp(p*1.2))})`; }
+
+    const done = {};
+    function animate(from, to, ms, fn){
+      if (reduce) { fn(to); return; }
+      const t0 = performance.now();
+      (function f(t){
+        const k = clamp((t - t0) / ms);
+        fn(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(f);
+      })(t0);
     }
-    ticking=false;
-  }
 
-  // 3) 首次進入時的數值動畫
-  const done={};
-  function animate(from,to,ms,fn){ if(reduce){fn(to);return;} const t0=performance.now(); (function f(t){const k=clamp((t-t0)/ms); fn(from+(to-from)*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f);})(t0); }
-  function onEnter(idx){
-    if(done[idx]) return; 
-    if(idx===2){ done[idx]=1; if(window.kxEnter) window.kxEnter(); return; const bar=document.getElementById('kioskGroupBar'); const cnt=document.getElementById('kioskGroupCount');
-      const item=kioskCourseData[currentKioskCourseKey]; const pct=Math.round(item.count/item.target*100);
-      animate(0,item.count,1400,v=>{ if(cnt) cnt.textContent=Math.round(v); if(bar) bar.style.width=(v/item.target*100)+'%'; }); }
-    if(idx===6){ done[idx]=1; const sl=document.getElementById('clubStudentSlider');
-      animate(50,150,1800,v=>{ const n=Math.round(v/10)*10; if(sl) sl.value=n; updateClubFundCalc(n); }); }
-  }
+    function onEnter(idx){
+      if (done[idx]) return;
+      if (idx === 2) {
+        done[idx] = 1;
+        if (window.kxEnter) window.kxEnter();
+      }
+      if (idx === 6) {
+        done[idx] = 1;
+        const sl = document.getElementById('clubStudentSlider');
+        animate(50, 150, 1800, v => {
+          const n = Math.round(v / 10) * 10;
+          if (sl) sl.value = n;
+          updateClubFundCalc(n);
+        });
+      }
+    }
 
-  const req=()=>{ if(!ticking){ticking=true; requestAnimationFrame(onScroll);} };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
 
-  window.initScrollytellingV2=function(){
-    setupReveal();
-    window.addEventListener('scroll',req,{passive:true});
-    window.addEventListener('resize',req);
-    onScroll();
-  };
-})();
-</script>
+    window.initScrollytellingV2 = function(){
+      setupReveal();
+      window.addEventListener('scroll', req, { passive: true });
+      window.addEventListener('resize', req);
+      onScroll();
+    };
+  })();
+  </script>
 
-
-<script>
-(function(){
-const $=id=>document.getElementById(id);
-const root=()=>$('kx');
-const UI={
- zh:{brand:'麗文校園通',branch:'朝陽店',home:'首頁',events:'現場活動',teachers:'老師推薦書單',group:'班級團購',find:'找書／書架',
-  hello:'同學好，歡迎來到麗文',sub:'不買書也歡迎坐下來！今天店裡有這些活動',today:'今天',tomorrow:'明天',seats:'剩餘名額',join:'我要報名',joined:'已報名',full:'額滿',
-  tiles:['現場活動','老師推薦','班級團購','找書'],nextEvt:'接下來的現場活動',tPick:'本週老師推薦',gNow:'熱門團購',seeAll:'看全部 ›',
-  all:'全部',types:{pick:'選書分享',lang:'語言交換',c3:'3C 體驗',club:'社團迎新',teacher:'老師座談',swap:'二手書'},
-  dept:'系所',stock:'門市現貨',price:'團購價',shelf:'書架位置',recommend:'老師推薦語',addGroup:'+1 我要跟團',pickup:'手機取書 QR',back:'‹ 返回',
-  progress:'目前已登記',need:'還差',formed:'已成團！',copies:'本',search:'輸入書名、課程或老師…',resultNone:'找不到相關結果，請洽店員',
-  you:'您在這裡',entry:'入口',touch:'輕觸螢幕開始',attract:'不只買書｜選書、活動、語言交換都在這裡',qrTitle:'掃描 QR 完成',qrSub:'用「麗文校園通 App」掃描，即可保留名額',ticket:'您的號碼',
-  close:'關閉',toastJoin:'跟團成功！取書碼',toastEvt:'報名成功！名額已保留',books:'本',mapTitle:'門市書架地圖'},
- en:{brand:'Liwen Campus',branch:'Chaoyang Store',home:'Home',events:'Live Events',teachers:'Teacher Picks',group:'Group Buy',find:'Find a Book',
-  hello:'Welcome to Liwen!',sub:'No purchase needed — drop in. Events happening in store today',today:'Today',tomorrow:'Tomorrow',seats:'Seats left',join:'Sign up',joined:'Signed up',full:'Full',
-  tiles:['Live Events','Teacher Picks','Group Buy','Find a Book'],nextEvt:'Upcoming in-store events',tPick:'Teacher picks this week',gNow:'Hot group buys',seeAll:'See all ›',
-  all:'All',types:{pick:'Book Picks',lang:'Language Exchange',c3:'Tech Try-out',club:'Club Welcome',teacher:'Teacher Talk',swap:'Book Swap'},
-  dept:'Dept.',stock:'In stock',price:'Group price',shelf:'Shelf',recommend:"Teacher's note",addGroup:'+1 Join group',pickup:'Pick-up QR',back:'‹ Back',
-  progress:'Joined',need:'Need',formed:'Group formed!',copies:'copies',search:'Search title, course or teacher…',resultNone:'No result. Please ask our staff.',
-  you:'You are here',entry:'Entrance',touch:'Touch to start',attract:'More than books — picks, events & language exchange',qrTitle:'Scan to confirm',qrSub:'Scan with the Liwen Campus App to hold your spot',ticket:'Your ticket',
-  close:'Close',toastJoin:'Joined! Pick-up code',toastEvt:'Signed up! Your seat is held',books:'books',mapTitle:'Store shelf map'},
- vi:{brand:'Liwen Campus',branch:'Cơ sở Chaoyang',home:'Trang chủ',events:'Sự kiện',teachers:'Giáo trình GV',group:'Mua chung',find:'Tìm sách',
-  hello:'Chào mừng đến Liwen!',sub:'Không cần mua cũng được — ghé chơi nhé. Sự kiện hôm nay',today:'Hôm nay',tomorrow:'Ngày mai',seats:'Còn chỗ',join:'Đăng ký',joined:'Đã đăng ký',full:'Hết chỗ',
-  tiles:['Sự kiện','GV giới thiệu','Mua chung','Tìm sách'],nextEvt:'Sự kiện sắp diễn ra',tPick:'Giáo viên giới thiệu tuần này',gNow:'Mua chung hot',seeAll:'Xem tất cả ›',
-  all:'Tất cả',types:{pick:'Chọn sách',lang:'Trao đổi ngôn ngữ',c3:'Trải nghiệm 3C',club:'Chào tân sinh',teacher:'Giao lưu GV',swap:'Sách cũ'},
-  dept:'Khoa',stock:'Còn hàng',price:'Giá mua chung',shelf:'Vị trí kệ',recommend:'Lời GV',addGroup:'+1 Tham gia',pickup:'QR nhận sách',back:'‹ Quay lại',
-  progress:'Đã đăng ký',need:'Còn thiếu',formed:'Đã đủ nhóm!',copies:'cuốn',search:'Nhập tên sách, môn học, giảng viên…',resultNone:'Không tìm thấy, vui lòng hỏi nhân viên.',
-  you:'Bạn ở đây',entry:'Lối vào',touch:'Chạm để bắt đầu',attract:'Không chỉ là sách — sự kiện, trao đổi ngôn ngữ',qrTitle:'Quét để xác nhận',qrSub:'Quét bằng App Liwen để giữ chỗ',ticket:'Số của bạn',
-  close:'Đóng',toastJoin:'Thành công! Mã nhận sách',toastEvt:'Đăng ký thành công!',books:'cuốn',mapTitle:'Sơ đồ kệ sách'},
- id:{brand:'Liwen Campus',branch:'Cabang Chaoyang',home:'Beranda',events:'Acara',teachers:'Rekomendasi Dosen',group:'Beli Kolektif',find:'Cari Buku',
-  hello:'Selamat datang di Liwen!',sub:'Tidak wajib membeli — mampir saja. Acara hari ini',today:'Hari ini',tomorrow:'Besok',seats:'Sisa kursi',join:'Daftar',joined:'Terdaftar',full:'Penuh',
-  tiles:['Acara','Pilihan Dosen','Beli Kolektif','Cari Buku'],nextEvt:'Acara di toko segera',tPick:'Rekomendasi dosen minggu ini',gNow:'Beli kolektif populer',seeAll:'Lihat semua ›',
-  all:'Semua',types:{pick:'Pilih Buku',lang:'Tukar Bahasa',c3:'Coba 3C',club:'Sambut Maba',teacher:'Bincang Dosen',swap:'Buku Bekas'},
-  dept:'Jurusan',stock:'Stok toko',price:'Harga kolektif',shelf:'Rak',recommend:'Catatan dosen',addGroup:'+1 Ikut',pickup:'QR ambil buku',back:'‹ Kembali',
-  progress:'Terdaftar',need:'Kurang',formed:'Grup terbentuk!',copies:'buku',search:'Cari judul, mata kuliah, dosen…',resultNone:'Tidak ditemukan, tanya petugas.',
-  you:'Anda di sini',entry:'Pintu masuk',touch:'Sentuh untuk mulai',attract:'Bukan hanya buku — acara & tukar bahasa',qrTitle:'Pindai untuk konfirmasi',qrSub:'Pindai dengan App Liwen untuk menahan kursi',ticket:'Nomor Anda',
-  close:'Tutup',toastJoin:'Berhasil! Kode ambil',toastEvt:'Terdaftar! Kursi ditahan',books:'buku',mapTitle:'Peta rak toko'}
-};
-const EV=[
- {id:1,d:0,time:'15:00',type:'pick',seats:12,loc:'選書角',t:{zh:'學長姐快閃：大一必修避雷',en:'Seniors’ flash talk: first-year survival picks',vi:'Đàn anh chia sẻ: sách năm nhất nên/không nên mua',id:'Kakak tingkat: buku wajib tahun pertama'}},
- {id:2,d:0,time:'17:00',type:'lang',seats:8,loc:'語言交換角',t:{zh:'語言交換：華語 × 越南語 × 印尼語',en:'Language exchange: Mandarin × Vietnamese × Indonesian',vi:'Trao đổi ngôn ngữ: Hoa × Việt × Indonesia',id:'Tukar bahasa: Mandarin × Vietnam × Indonesia'}},
- {id:3,d:1,time:'14:00',type:'c3',seats:15,loc:'3C 體驗區',t:{zh:'平板／筆電實機體驗（教育方案）',en:'Tablet & laptop hands-on (education plan)',vi:'Trải nghiệm máy tính bảng/laptop (gói giáo dục)',id:'Coba tablet & laptop (paket edukasi)'}},
- {id:4,d:2,time:'12:20',type:'club',seats:30,loc:'店內活動區',t:{zh:'系學會迎新茶會（資管系）',en:'Dept. welcome tea party (MIS)',vi:'Tiệc trà chào tân sinh (khoa MIS)',id:'Teh sambut mahasiswa baru (MIS)'}},
- {id:5,d:3,time:'15:00',type:'teacher',seats:25,loc:'店內活動區',t:{zh:'老師座談：王老師談微積分學習法',en:'Teacher talk: how to study Calculus',vi:'Giao lưu GV: học Giải tích hiệu quả',id:'Bincang dosen: cara belajar Kalkulus'}},
- {id:6,d:4,time:'16:00',type:'swap',seats:20,loc:'門市入口',t:{zh:'二手書交換市集',en:'Second-hand book swap',vi:'Chợ trao đổi sách cũ',id:'Pasar tukar buku bekas'}}
-];
-const BK=[
- {id:'calc',teacher:'王老師',dept:'資訊管理系',course:{zh:'微積分',en:'Calculus',vi:'Giải tích',id:'Kalkulus'},title:'《Calculus 9E 微積分》',zone:'B2',row:3,stock:18,price:880,color:'#1f8574',cnt:27,tar:30,
-  q:{zh:'先把極限與導數觀念弄懂，後面章節就像積木一樣。每週請完成課後習題。',en:'Master limits and derivatives first — later chapters build on them. Do the weekly exercises.'}},
- {id:'acct',teacher:'陳老師',dept:'財務金融系',course:{zh:'初級會計學',en:'Accounting I',vi:'Kế toán 1',id:'Akuntansi 1'},title:'《初級會計學 IFRS 第八版》',zone:'A1',row:2,stock:24,price:790,color:'#b45309',cnt:22,tar:30,
-  q:{zh:'會計是商業語言，請務必買指定版本，習題與課堂範例才會一致。',en:'Accounting is the language of business. Use this edition so examples match class.'}},
- {id:'mandarin',teacher:'林老師',dept:'國際專班',course:{zh:'華語',en:'Mandarin',vi:'Tiếng Hoa',id:'Bahasa Mandarin'},title:'《實用視聽華語（一）雙語註解版》',zone:'C1',row:1,stock:32,price:520,color:'#be123c',cnt:19,tar:25,
-  q:{zh:'附越南語、印尼語註解，適合剛來台灣的同學，搭配語言交換角效果更好。',en:'Includes Vietnamese & Indonesian notes — great with our language exchange corner.'}},
- {id:'stat',teacher:'張老師',dept:'企業管理系',course:{zh:'統計學',en:'Statistics',vi:'Thống kê',id:'Statistika'},title:'《統計學：Excel 應用》',zone:'A2',row:2,stock:15,price:650,color:'#4338ca',cnt:12,tar:30,
-  q:{zh:'上課會直接用 Excel 操作，建議自備筆電。',en:'We use Excel in class. Bring a laptop.'}},
- {id:'py',teacher:'黃老師',dept:'資訊工程系',course:{zh:'程式設計',en:'Programming',vi:'Lập trình',id:'Pemrograman'},title:'《Python 程式設計入門》',zone:'B1',row:2,stock:11,price:580,color:'#0369a1',cnt:8,tar:20,
-  q:{zh:'每章都有可執行範例，邊看邊打最有效。',en:'Every chapter has runnable examples — type along as you read.'}},
- {id:'design',teacher:'李老師',dept:'視覺傳達設計系',course:{zh:'設計思考',en:'Design Thinking',vi:'Tư duy thiết kế',id:'Design Thinking'},title:'《設計思考實戰》',zone:'C2',row:1,stock:9,price:480,color:'#7e22ce',cnt:5,tar:20,
-  q:{zh:'專題課會用到書中的工具表，建議開學前先翻過。',en:'Project work uses the templates in this book. Skim it before term.'}}
-];
-const ZONES=['A1','A2','B1','B2','C1','C2'];
-const ZN={A1:'商管區',A2:'管理區',B1:'資訊區',B2:'理工區',C1:'國際專區',C2:'設計藝術區'};
-let S,idleT,clockT,tick=0;
-function fresh(){return {lang:'zh',view:'home',filter:'all',book:null,modal:null,reg:{},attract:true,q:'',cnt:Object.fromEntries(BK.map(b=>[b.id,b.cnt])),seats:Object.fromEntries(EV.map(e=>[e.id,e.seats])),joinedG:{}}}
-const T=()=>UI[S.lang];
-const tx=(o)=>o[S.lang]||o.en||o.zh;
-const dayLabel=d=>{const t=T();if(d===0)return t.today;if(d===1)return t.tomorrow;const x=new Date();x.setDate(x.getDate()+d);return (x.getMonth()+1)+'/'+x.getDate()};
-function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;let r='';const n=21;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);let on;if(f){const ex=x<7?x:x-14,ey=y<7?y:y-14;on=ex==0||ex==6||ey==0||ey==6||(ex>1&&ex<5&&ey>1&&ey<5)}else{h=(h*1103515245+12345)>>>0;on=(h>>16)&1}if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="0 0 21 21" class="w-36 h-36 bg-white p-2 rounded-xl" fill="#0f172a">${r}</svg>`}
-function cover(b,sm){return `<div class="${sm?'w-14 h-20':'w-24 h-32'} rounded-md shadow-md flex items-end p-1.5 text-white font-black leading-tight shrink-0" style="background:linear-gradient(135deg,${b.color},#0f172a);font-size:${sm?9:11}px">${b.title.replace(/[《》]/g,'')}</div>`}
-function shelfMap(zone){const t=T();return `<div class="bg-white border border-liwen-200 rounded-xl p-2"><div class="text-[10px] font-black text-liwen-800 mb-1">${t.mapTitle}</div><div class="grid grid-cols-2 gap-1">${ZONES.map(z=>`<div class="rounded-md text-center py-2 text-[10px] font-bold border ${z===zone?'bg-amber-400 border-amber-500 text-slate-900 animate-pulse':'bg-liwen-50 border-liwen-100 text-slate-500'}">${z}<div class="text-[9px] font-medium">${ZN[z]}</div></div>`).join('')}</div><div class="mt-1 text-[10px] text-slate-500 flex items-center gap-1">🚪 ${t.entry} → 📍 ${t.you}</div></div>`}
-function bar(c,t){return `<div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ${c>=t?'bg-liwen-500':'bg-amber-400'} transition-all duration-700" style="width:${Math.min(100,c/t*100)}%"></div></div>`}
-function evCard(e){const t=T(),left=S.seats[e.id],done=S.reg[e.id];return `<div class="bg-white border border-liwen-100 rounded-xl p-3 flex items-center gap-3 shadow-sm">
- <div class="shrink-0 w-14 text-center bg-liwen-700 text-white rounded-lg py-1.5"><div class="text-[10px]">${dayLabel(e.d)}</div><div class="text-sm font-black">${e.time}</div></div>
- <div class="flex-1 min-w-0"><span class="text-[10px] font-black bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">${t.types[e.type]}</span>
- <div class="text-sm font-black text-slate-900 leading-snug mt-0.5">${tx(e.t)}</div><div class="text-[11px] text-slate-500">📍 ${e.loc}｜${t.seats} <b class="${left<6?'text-rose-600':'text-liwen-700'}">${left}</b></div></div>
- <button onclick="kx.reg(${e.id})" ${done||!left?'disabled':''} class="shrink-0 px-3 py-2 rounded-lg text-xs font-black ${done?'bg-slate-200 text-slate-500':left?'bg-amber-400 hover:bg-amber-300 text-slate-900 active:scale-95':'bg-slate-200 text-slate-400'}">${done?t.joined:left?t.join:t.full}</button></div>`}
-function bkCard(b){return `<button onclick="kx.book('${b.id}')" class="text-left bg-white border border-liwen-100 rounded-xl p-2.5 flex gap-2.5 shadow-sm hover:border-amber-400 active:scale-[.98] transition w-full">${cover(b,true)}<div class="min-w-0"><div class="text-[10px] font-black text-liwen-700">${b.teacher}｜${tx(b.course)}</div><div class="text-xs font-black leading-snug">${b.title}</div><div class="text-[10px] text-slate-500 mt-0.5">${b.dept}</div><div class="text-xs font-black text-rose-600 mt-1">$${b.price} <span class="text-[10px] text-slate-400 font-medium">${b.zone}</span></div></div></button>`}
-function gRow(b){const t=T(),c=S.cnt[b.id],ok=c>=b.tar;return `<div class="bg-white border ${ok?'border-liwen-400':'border-amber-200'} rounded-xl p-3 space-y-1.5 shadow-sm"><div class="flex items-center justify-between gap-2"><div class="text-xs font-black">${tx(b.course)}｜${b.title}</div><div class="text-[11px] font-black">${c} / ${b.tar}</div></div>${bar(c,b.tar)}<div class="flex items-center justify-between"><span class="text-[11px] ${ok?'text-liwen-700 font-black':'text-slate-500'}">${ok?'🎉 '+t.formed:t.need+' '+(b.tar-c)+' '+t.copies+'｜'+t.price+' $'+b.price}</span><button onclick="kx.join('${b.id}')" class="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 font-black text-[11px] px-3 py-1.5 rounded-lg">${t.addGroup}</button></div></div>`}
-function view(){const t=T();
- if(S.book){const b=BK.find(x=>x.id===S.book);return `<button onclick="kx.back()" class="text-xs font-black text-liwen-700 mb-2">${t.back}</button><div class="grid md:grid-cols-5 gap-3"><div class="md:col-span-3 space-y-2.5"><div class="flex gap-3">${cover(b)}<div><div class="text-[11px] font-black text-liwen-700">${tx(b.course)}｜${b.teacher}｜${b.dept}</div><div class="text-base font-black leading-snug">${b.title}</div><div class="mt-1 text-lg font-black text-rose-600">${t.price} $${b.price}</div><div class="text-[11px] text-slate-600">${t.stock} ${b.stock} ${t.books}｜${t.shelf} ${b.zone}-${b.row}</div></div></div><div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-xs"><div class="font-black text-amber-800 mb-0.5">💬 ${b.teacher}・${t.recommend}</div>${tx(b.q)}</div><div class="bg-white border border-liwen-100 rounded-xl p-2.5 space-y-1"><div class="flex justify-between text-[11px] font-black"><span>${t.group}</span><span>${S.cnt[b.id]} / ${b.tar}</span></div>${bar(S.cnt[b.id],b.tar)}</div><div class="flex gap-2"><button onclick="kx.join('${b.id}')" class="flex-1 bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 font-black text-xs py-2.5 rounded-lg">${t.addGroup}</button><button onclick="kx.qr('${b.id}')" class="flex-1 bg-liwen-700 hover:bg-liwen-600 active:scale-95 text-white font-black text-xs py-2.5 rounded-lg">📱 ${t.pickup}</button></div></div><div class="md:col-span-2">${shelfMap(b.zone)}</div></div>`}
- if(S.view==='home'){const nx=EV.slice(0,3);return `<div class="rounded-2xl bg-gradient-to-br from-liwen-700 to-liwen-500 text-white p-4 relative overflow-hidden"><div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-amber-300/30"></div><div class="text-lg font-black">${t.hello}</div><div class="text-xs text-liwen-50 mt-0.5">${t.sub}</div><div class="mt-2 inline-flex items-center gap-1 bg-white/15 rounded-full px-2.5 py-1 text-[11px] font-bold">🔥 ${tx(EV[0].t)}｜${EV[0].time}</div></div>
- <div class="grid grid-cols-4 gap-2 mt-3">${[['📅','events'],['🎓','teachers'],['🛒','group'],['🔎','find']].map((x,i)=>`<button onclick="kx.nav('${x[1]}')" class="bg-white border border-liwen-100 rounded-xl py-3 shadow-sm hover:border-amber-400 active:scale-95 transition"><div class="text-2xl">${x[0]}</div><div class="text-[11px] font-black mt-0.5">${t.tiles[i]}</div></button>`).join('')}</div>
- <div class="flex items-center justify-between mt-3 mb-1.5"><b class="text-sm">${t.nextEvt}</b><button onclick="kx.nav('events')" class="text-[11px] font-black text-liwen-700">${t.seeAll}</button></div><div class="space-y-2">${nx.map(evCard).join('')}</div>
- <div class="flex items-center justify-between mt-3 mb-1.5"><b class="text-sm">${t.tPick}</b><button onclick="kx.nav('teachers')" class="text-[11px] font-black text-liwen-700">${t.seeAll}</button></div><div class="grid md:grid-cols-3 gap-2">${BK.slice(0,3).map(bkCard).join('')}</div>
- <div class="flex items-center justify-between mt-3 mb-1.5"><b class="text-sm">${t.gNow}</b><button onclick="kx.nav('group')" class="text-[11px] font-black text-liwen-700">${t.seeAll}</button></div><div class="space-y-2">${BK.slice(0,2).map(gRow).join('')}</div>`}
- if(S.view==='events'){const ty=['all',...Object.keys(t.types)];return `<div class="flex flex-wrap gap-1.5 mb-2">${ty.map(k=>`<button onclick="kx.filter('${k}')" class="px-3 py-1.5 rounded-full text-[11px] font-black border ${S.filter===k?'bg-liwen-700 text-white border-liwen-700':'bg-white text-slate-600 border-slate-200'}">${k==='all'?t.all:t.types[k]}</button>`).join('')}</div><div class="space-y-2">${EV.filter(e=>S.filter==='all'||e.type===S.filter).map(evCard).join('')}</div>`}
- if(S.view==='teachers'){return `<div class="grid md:grid-cols-2 gap-2">${BK.map(bkCard).join('')}</div>`}
- if(S.view==='group'){return `<div class="space-y-2">${BK.map(gRow).join('')}</div>`}
- if(S.view==='find'){const q=S.q.trim().toLowerCase();const r=q?BK.filter(b=>(b.title+b.teacher+b.dept+Object.values(b.course).join('')).toLowerCase().includes(q)):BK;return `<input id="kxq" value="${S.q.replace(/"/g,'')}" oninput="kx.search(this.value)" placeholder="${t.search}" class="w-full border-2 border-liwen-200 focus:border-amber-400 outline-none rounded-xl px-3 py-2.5 text-sm mb-2"/><div class="grid md:grid-cols-2 gap-2">${r.length?r.map(bkCard).join(''):`<div class="text-xs text-slate-500 p-3">${t.resultNone}</div>`}</div>`}
-}
-function render(){const el=root();if(!el)return;const t=T();const keep=el.querySelector('#kxbody'),st=keep?keep.scrollTop:0;const hadQ=document.activeElement&&document.activeElement.id==='kxq';
- const navs=[['home','🏠'],['events','📅'],['teachers','🎓'],['group','🛒'],['find','🔎']];
- el.innerHTML=`<div class="flex items-center justify-between bg-white border-b border-liwen-100 px-3 py-2 gap-2"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-liwen-700 text-white font-black flex items-center justify-center text-sm">麗</div><div class="leading-tight"><div class="text-sm font-black">${t.brand}</div><div class="text-[10px] text-liwen-700 font-bold">${t.branch}</div></div></div><div class="flex items-center gap-1 text-[11px] font-black">${[['zh','繁中'],['en','EN'],['vi','Tiếng Việt'],['id','Bahasa']].map(l=>`<button onclick="kx.lang('${l[0]}')" class="px-2 py-1 rounded-md ${S.lang===l[0]?'bg-liwen-700 text-white':'bg-liwen-50 text-liwen-800 hover:bg-liwen-100'}">${l[1]}</button>`).join('')}</div><div id="kxclock" class="hidden sm:block text-right text-[11px] font-black text-slate-600"></div></div>
- <div class="flex-1 flex flex-col sm:flex-row min-h-0"><div class="order-2 sm:order-1 flex sm:flex-col gap-1 bg-white border-t sm:border-t-0 sm:border-r border-liwen-100 p-1.5 sm:w-[104px] shrink-0">${navs.map(n=>`<button onclick="kx.nav('${n[0]}')" class="flex-1 sm:flex-none flex sm:flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 sm:py-2.5 text-[10px] font-black ${S.view===n[0]&&!S.book?'bg-liwen-700 text-white':'text-slate-600 hover:bg-liwen-50'}"><span class="text-lg">${n[1]}</span><span class="leading-tight text-center">${t[n[0]]}</span></button>`).join('')}</div><div id="kxbody" class="order-1 sm:order-2 flex-1 overflow-y-auto no-scrollbar p-3">${view()}</div></div>
- ${S.modal?modal():''}<div id="kxtoast" class="absolute left-1/2 -translate-x-1/2 bottom-16 bg-slate-900 text-white text-xs font-black px-4 py-2 rounded-full shadow-lg opacity-0 transition pointer-events-none"></div>
- ${S.attract?attract():''}`;
- const nb=el.querySelector('#kxbody');if(nb)nb.scrollTop=st;if(hadQ){const q=$('kxq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}clock()}
-function modal(){const t=T(),m=S.modal;return `<div class="absolute inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-20" onclick="kx.close()"><div class="bg-white rounded-2xl p-5 text-center max-w-xs w-full space-y-2" onclick="event.stopPropagation()"><div class="text-sm font-black text-liwen-800">${t.qrTitle}</div><div class="text-[11px] text-slate-500">${m.sub}</div><div class="flex justify-center">${qr(m.seed)}</div><div class="text-xs font-black">${t.ticket}：<span class="text-amber-600 text-lg">${m.no}</span></div><button onclick="kx.close()" class="w-full bg-liwen-700 text-white font-black text-xs py-2 rounded-lg">${t.close}</button></div></div>`}
-function attract(){const t=T();return `<div onclick="kx.start()" class="absolute inset-0 z-30 bg-gradient-to-br from-liwen-900 via-liwen-700 to-liwen-500 text-white flex flex-col items-center justify-center text-center p-6 cursor-pointer"><div class="w-16 h-16 rounded-2xl bg-white text-liwen-700 text-3xl font-black flex items-center justify-center mb-3">麗</div><div class="text-2xl font-black">${t.brand}</div><div class="text-sm text-liwen-100 mt-1 max-w-sm">${t.attract}</div><div class="mt-6 px-6 py-3 rounded-full bg-amber-400 text-slate-900 font-black animate-pulse">👆 ${t.touch}</div><div class="mt-4 flex gap-3 text-[11px] text-liwen-100">繁中｜English｜Tiếng Việt｜Bahasa Indonesia</div></div>`}
-function clock(){const c=$('kxclock');if(!c)return;const d=new Date();c.innerHTML=`${d.getMonth()+1}/${d.getDate()}<br><span class="text-sm">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span>`}
-function toast(m){const e=$('kxtoast');if(!e)return;e.textContent=m;e.style.opacity=1;setTimeout(()=>{const x=$('kxtoast');if(x)x.style.opacity=0},2200)}
-function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{S=fresh();render()},60000)}
-let n=0;const code=()=>'#'+String.fromCharCode(65+(n%26))+String(10+(++n*7)%90);
-window.kx={
- start(){S.attract=false;render();idle()},
- lang(l){S.lang=l;render()},nav(v){S.view=v;S.book=null;render()},back(){S.book=null;render()},
- filter(k){S.filter=k;render()},book(id){S.book=id;render();const b=$('kxbody');if(b)b.scrollTop=0},
- search(v){S.q=v;render()},close(){S.modal=null;render()},
- reg(id){if(S.reg[id]||!S.seats[id])return;S.reg[id]=1;S.seats[id]--;const e=EV.find(x=>x.id===id);S.modal={seed:'ev'+id,no:code(),sub:tx(e.t)};render();toast(T().toastEvt)},
- join(id){const b=BK.find(x=>x.id===id);if(S.cnt[id]<b.tar+3)S.cnt[id]++;render();toast(T().toastJoin+' '+code())},
- qr(id){const b=BK.find(x=>x.id===id);S.modal={seed:'bk'+id,no:code(),sub:b.title};render()}
-};
-window.kxEnter=function(){if(!root())return;S=fresh();render();};
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#kx'))idle()},true);
-function boot(){S=fresh();render();clearInterval(clockT);clockT=setInterval(clock,20000)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
-})();
-</script>
+  <!-- 門市壁掛觸控面板真實操作引擎 -->
+  <script>
+  (function(){
+    const $ = id => document.getElementById(id);
+    const root = () => $('kx');
+    const UI = {
+      zh: {
+        brand:'麗文校園通', branch:'朝陽店', home:'首頁', events:'現場活動', teachers:'老師推薦書單', group:'班級團購', find:'找書／書架',
+        hello:'同學好，歡迎來到麗文', sub:'不買書也歡迎進來看看！今天店裡有這些活動', today:'今天', tomorrow:'明天', seats:'剩餘名額', join:'我要報名', joined:'已報名', full:'額滿',
+        tiles:['現場活動','老師推薦','班級團購','找書'], nextEvt:'接下來的現場活動', tPick:'本週老師推薦', gNow:'熱門團購', seeAll:'看全部 ›',
+        all:'全部', types:{pick:'選書分享',lang:'語言交換',c3:'3C 體驗',club:'社團迎新',teacher:'老師座談',swap:'二手書'},
+        dept:'系所', stock:'門市現貨', price:'團購價', shelf:'書架位置', recommend:'老師推薦語', addGroup:'+1 我要跟團', pickup:'手機取書 QR', back:'‹ 返回',
+        progress:'目前已登記', need:'還差', formed:'已成團！', copies:'本', search:'輸入書名、課程或老師…', resultNone:'找不到相關結果，請洽店員',
+        you:'您在這裡', entry:'入口', touch:'輕觸螢幕開始', attract:'不只買書｜選書、活動、語言交換都在這裡', qrTitle:'掃描 QR 完成', qrSub:'用「麗文校園通 App」掃描，即可保留名額', ticket:'您的號碼',
+        close:'關閉', toastJoin:'跟團成功！取書碼', toastEvt:'報名成功！名額已保留', books:'本', mapTitle:'門市書架地圖'
+      },
+      en: {
+        brand:'Liwen Campus', branch:'Chaoyang Store', home:'Home', events:'Live Events', teachers:'Teacher Picks', group:'Group Buy', find:'Find a Book',
+        hello:'Welcome to Liwen!', sub:'No purchase needed — drop in. Events happening in store today', today:'Today', tomorrow:'Tomorrow', seats:'Seats left', join:'Sign up', joined:'Signed up', full:'Full',
+        tiles:['Live Events','Teacher Picks','Group Buy','Find a Book'], nextEvt:'Upcoming in-store events', tPick:'Teacher picks this week', gNow:'Hot group buys', seeAll:'See all ›',
+        all:'All', types:{pick:'Book Picks',lang:'Language Exchange',c3:'Tech Try-out',club:'Club Welcome',teacher:'Teacher Talk',swap:'Book Swap'},
+        dept:'Dept.', stock:'In stock', price:'Group price', shelf:'Shelf', recommend:"Teacher's note", addGroup:'+1 Join group', pickup:'Pick-up QR', back:'‹ Back',
+        progress:'Joined', need:'Need', formed:'Group formed!', copies:'copies', search:'Search title, course or teacher…', resultNone:'No result. Please ask our staff.',
+        you:'You are here', entry:'Entrance', touch:'Touch to start', attract:'More than books — picks, events & language exchange', qrTitle:'Scan to confirm', qrSub:'Scan with the Liwen Campus App to hold your spot', ticket:'Your ticket',
+        close:'Close', toastJoin:'Joined! Pick-up code', toastEvt:'Signed up! Your seat is held', books:'books', mapTitle:'Store shelf map'
+      },
+      vi: {
+        brand:'Liwen Campus', branch:'Cơ sở Chaoyang', home:'Trang chủ', events:'Sự kiện', teachers:'Giáo trình GV', group:'Mua chung', find:'Tìm sách',
+        hello:'Chào mừng đến Liwen!', sub:'Không cần mua cũng được — ghé chơi nhé. Sự kiện hôm nay', today:'Hôm nay', tomorrow:'Ngày mai', seats:'Còn chỗ', join:'Đăng ký', joined:'Đã đăng ký', full:'Hết chỗ',
+        tiles:['Sự kiện','GV giới thiệu','Mua chung','Tìm sách'], nextEvt:'Sự kiện sắp diễn ra', tPick:'Giáo viên giới thiệu tuần này', gNow:'Mua chung hot', seeAll:'Xem tất cả ›',
+        all:'Tất cả', types:{pick:'Chọn sách',lang:'Trao đổi ngôn ngữ',c3:'Trải nghiệm 3C',club:'Chào tân sinh',teacher:'Giao lưu GV',swap:'Sách cũ'},
+        dept:'Khoa', stock:'Còn hàng', price:'Giá mua chung', shelf:'Vị trí kệ', recommend:'Lời GV', addGroup:'+1 Tham gia', pickup:'QR nhận sách', back:'‹ Quay lại',
+        progress:'Đã đăng ký', need:'Còn thiếu', formed:'Đã đủ nhóm!', copies:'cuốn', search:'Nhập tên sách, môn học, giảng viên…', resultNone:'Không tìm thấy, vui lòng hỏi nhân viên.',
+        you:'Bạn ở đây', entry:'Lối vào', touch:'Chạm để bắt đầu', attract:'Không chỉ là sách — sự kiện, trao đổi ngôn ngữ', qrTitle:'Quét để xác nhận', qrSub:'Quét bằng App Liwen để giữ chỗ', ticket:'Số của bạn',
+        close:'Đóng', toastJoin:'Thành công! Mã nhận sách', toastEvt:'Đăng ký thành công!', books:'cuốn', mapTitle:'Sơ đồ kệ sách'
+      },
+      id: {
+        brand:'Liwen Campus', branch:'Cabang Chaoyang', home:'Beranda', events:'Acara', teachers:'Rekomendasi Dosen', group:'Beli Kolektif', find:'Cari Buku',
+        hello:'Selamat datang di Liwen!', sub:'Tidak wajib membeli — mampir saja. Acara hari ini', today:'Hari ini', tomorrow:'Besok', seats:'Sisa kursi', join:'Daftar', joined:'Terdaftar', full:'Penuh',
+        tiles:['Acara','Pilihan Dosen','Beli Kolektif','Cari Buku'], nextEvt:'Acara di toko segera', tPick:'Rekomendasi dosen minggu ini', gNow:'Beli kolektif populer', seeAll:'Lihat semua ›',
+        all:'Semua', types:{pick:'Pilih Buku',lang:'Tukar Bahasa',c3:'Coba 3C',club:'Sambut Maba',teacher:'Bincang Dosen',swap:'Buku Bekas'},
+        dept:'Jurusan', stock:'Stok toko', price:'Harga kolektif', shelf:'Rak', recommend:'Catatan dosen', addGroup:'+1 Ikut', pickup:'QR ambil buku', back:'‹ Kembali',
+        progress:'Terdaftar', need:'Kurang', formed:'Grup terbentuk!', copies:'buku', search:'Cari judul, mata kuliah, dosen…', resultNone:'Tidak ditemukan, tanya petugas.',
+        you:'Anda di sini', entry:'Pintu masuk', touch:'Sentuh untuk mulai', attract:'Bukan hanya buku — acara & tukar bahasa', qrTitle:'Pindai untuk konfirmasi', qrSub:'Pindai dengan App Liwen untuk menahan kursi', ticket:'Nomor Anda',
+        close:'Tutup', toastJoin:'Berhasil! Kode ambil', toastEvt:'Terdaftar! Kursi ditahan', books:'buku', mapTitle:'Peta rak toko'
+      }
+    };
+    const EV = [
+      {id:1,d:0,time:'15:00',type:'pick',seats:12,loc:'選書角',t:{zh:'學長姐快閃：大一必修避雷',en:'Seniors’ flash talk: first-year survival picks',vi:'Đàn anh chia sẻ: sách năm nhất nên/không nên mua',id:'Kakak tingkat: buku wajib tahun pertama'}},
+      {id:2,d:0,time:'17:00',type:'lang',seats:8,loc:'語言交換角',t:{zh:'語言交換：華語 × 越南語 × 印尼語',en:'Language exchange: Mandarin × Vietnamese × Indonesian',vi:'Trao đổi ngôn ngữ: Hoa × Việt × Indonesia',id:'Tukar bahasa: Mandarin × Vietnam × Indonesia'}},
+      {id:3,d:1,time:'14:00',type:'c3',seats:15,loc:'3C 專區',t:{zh:'平板／筆電實機體驗（教育方案）',en:'Tablet & laptop hands-on (education plan)',vi:'Trải nghiệm máy tính bảng/laptop (gói giáo dục)',id:'Coba tablet & laptop (paket edukasi)'}},
+      {id:4,d:2,time:'12:20',type:'club',seats:30,loc:'店內服務點',t:{zh:'系學會迎新說明（資管系）',en:'Dept. welcome briefing (MIS)',vi:'Giới thiệu chào tân sinh (khoa MIS)',id:'Sesi sambut mahasiswa baru (MIS)'}},
+      {id:5,d:3,time:'15:00',type:'teacher',seats:25,loc:'選書角',t:{zh:'老師座談：王老師談微積分學習法',en:'Teacher talk: how to study Calculus',vi:'Giao lưu GV: học Giải tích hiệu quả',id:'Bincang dosen: cara belajar Kalkulus'}},
+      {id:6,d:4,time:'16:00',type:'swap',seats:20,loc:'門市入口',t:{zh:'二手書交換市集',en:'Second-hand book swap',vi:'Chợ trao đổi sách cũ',id:'Pasar tukar buku bekas'}}
+    ];
+    const BK = [
+      {id:'calc',teacher:'王老師',dept:'資訊管理系',course:{zh:'微積分',en:'Calculus',vi:'Giải tích',id:'Kalkulus'},title:'《Calculus 9E 微積分》',zone:'B2',row:3,stock:18,price:880,color:'#1f8574',cnt:27,tar:30,
+        q:{zh:'先把極限與導數觀念弄懂，後面章節就像積木一樣。每週請完成課後習題。',en:'Master limits and derivatives first — later chapters build on them. Do the weekly exercises.'}},
+      {id:'acct',teacher:'陳老師',dept:'財務金融系',course:{zh:'初級會計學',en:'Accounting I',vi:'Kế toán 1',id:'Akuntansi 1'},title:'《初級會計學 IFRS 第八版》',zone:'A1',row:2,stock:24,price:790,color:'#b45309',cnt:22,tar:30,
+        q:{zh:'會計是商業語言，請務必買指定版本，習題與課堂範例才會一致。',en:'Accounting is the language of business. Use this edition so examples match class.'}},
+      {id:'mandarin',teacher:'林老師',dept:'國際專班',course:{zh:'華語',en:'Mandarin',vi:'Tiếng Hoa',id:'Bahasa Mandarin'},title:'《實用視聽華語（一）雙語註解版》',zone:'C1',row:1,stock:32,price:520,color:'#be123c',cnt:19,tar:25,
+        q:{zh:'附越南語、印尼語註解，適合剛來台灣的同學，搭配雙語選書人效果更好。',en:'Includes Vietnamese & Indonesian notes — great with our bilingual curators.'}},
+      {id:'stat',teacher:'張老師',dept:'企業管理系',course:{zh:'統計學',en:'Statistics',vi:'Thống kê',id:'Statistika'},title:'《統計學：Excel 應用》',zone:'A2',row:2,stock:15,price:650,color:'#4338ca',cnt:12,tar:30,
+        q:{zh:'上課會直接用 Excel 操作，建議自備筆電。',en:'We use Excel in class. Bring a laptop.'}},
+      {id:'py',teacher:'黃老師',dept:'資訊工程系',course:{zh:'程式設計',en:'Programming',vi:'Lập trình',id:'Pemrograman'},title:'《Python 程式設計入門》',zone:'B1',row:2,stock:11,price:580,color:'#0369a1',cnt:8,tar:20,
+        q:{zh:'每章都有可執行範例，邊看邊打最有效。',en:'Every chapter has runnable examples — type along as you read.'}},
+      {id:'design',teacher:'李老師',dept:'視覺傳達設計系',course:{zh:'設計思考',en:'Design Thinking',vi:'Tư duy thiết kế',id:'Design Thinking'},title:'《設計思考實戰》',zone:'C2',row:1,stock:9,price:480,color:'#7e22ce',cnt:5,tar:20,
+        q:{zh:'專題課會用到書中的工具表，建議開學前先翻過。',en:'Project work uses the templates in this book. Skim it before term.'}}
+    ];
+    const ZONES = ['A1','A2','B1','B2','C1','C2'];
+    const ZN = {A1:'商管區',A2:'管理區',B1:'資訊區',B2:'理工區',C1:'國際專區',C2:'設計藝術區'};
+    let S, idleT, clockT;
+    function fresh(){return {lang:'zh',view:'home',filter:'all',book:null,modal:null,reg:{},attract:true,q:'',cnt:Object.fromEntries(BK.map(b=>[b.id,b.cnt])),seats:Object.fromEntries(EV.map(e=>[e.id,e.seats]))}}
+    const T = () => UI[S.lang];
+    const tx = o => o[S.lang] || o.en || o.zh;
+    const dayLabel = d => {const t=T();if(d===0)return t.today;if(d===1)return t.tomorrow;const x=new Date();x.setDate(x.getDate()+d);return (x.getMonth()+1)+'/'+x.getDate()};
+    function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;let r='';const n=21;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);let on;if(f){const ex=x<7?x:x-14,ey=y<7?y:y-14;on=ex==0||ex==6||ey==0||ey==6||(ex>1&&ex<5&&ey>1&&ey<5)}else{h=(h*1103515245+12345)>>>0;on=(h>>16)&1}if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="0 0 21 21" class="w-36 h-36 bg-white p-2 rounded-xl" fill="#0f172a">${r}</svg>`}
+    function cover(b,sm){return `<div class="${sm?'w-14 h-20':'w-24 h-32'} rounded-md shadow-md flex items-end p-1.5 text-white font-black leading-tight shrink-0" style="background:linear-gradient(135deg,${b.color},#0f172a);font-size:${sm?9:11}px">${b.title.replace(/[《》]/g,'')}</div>`}
+    function shelfMap(zone){const t=T();return `<div class="bg-white border border-liwen-200 rounded-xl p-2"><div class="text-[10px] font-black text-liwen-800 mb-1">${t.mapTitle}</div><div class="grid grid-cols-2 gap-1">${ZONES.map(z=>`<div class="rounded-md text-center py-2 text-[10px] font-bold border ${z===zone?'bg-amber-400 border-amber-500 text-slate-900 animate-pulse':'bg-liwen-50 border-liwen-100 text-slate-500'}">${z}<div class="text-[9px] font-medium">${ZN[z]}</div></div>`).join('')}</div><div class="mt-1 text-[10px] text-slate-500 flex items-center gap-1">🚪 ${t.entry} → 📍 ${t.you}</div></div>`}
+    function bar(c,t){return `<div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ${c>=t?'bg-liwen-500':'bg-amber-400'} transition-all duration-700" style="width:${Math.min(100,c/t*100)}%"></div></div>`}
+    function evCard(e){const t=T(),left=S.seats[e.id],done=S.reg[e.id];return `<div class="bg-white border border-liwen-100 rounded-xl p-3 flex items-center gap-3 shadow-sm">
+      <div class="shrink-0 w-14 text-center bg-liwen-700 text-white rounded-lg py-1.5"><div class="text-[10px]">${dayLabel(e.d)}</div><div class="text-sm font-black">${e.time}</div></div>
+      <div class="flex-1 min-w-0"><span class="text-[10px] font-black bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">${t.types[e.type]}</span>
+      <div class="text-sm font-black text-slate-900 leading-snug mt-0.5">${tx(e.t)}</div><div class="text-[11px] text-slate-500">📍 ${e.loc}｜${t.seats} <b class="${left<6?'text-rose-600':'text-liwen-700'}">${left}</b></div></div>
+      <button onclick="kx.reg(${e.id})" ${done||!left?'disabled':''} class="shrink-0 px-3 py-2 rounded-lg text-xs font-black ${done?'bg-slate-200 text-slate-500':left?'bg-amber-400 hover:bg-amber-300 text-slate-900 active:scale-95':'bg-slate-200 text-slate-400'}">${done?t.joined:left?t.join:t.full}</button></div>`}
+    function bkCard(b){return `<button onclick="kx.book('${b.id}')" class="text-left bg-white border border-liwen-100 rounded-xl p-2.5 flex gap-2.5 shadow-sm hover:border-amber-400 active:scale-[.98] transition w-full">${cover(b,true)}<div class="min-w-0"><div class="text-[10px] font-black text-liwen-700">${b.teacher}｜${tx(b.course)}</div><div class="text-xs font-black leading-snug">${b.title}</div><div class="text-[10px] text-slate-500 mt-0.5">${b.dept}</div><div class="text-xs font-black text-rose-600 mt-1">$${b.price} <span class="text-[10px] text-slate-400 font-medium">${b.zone}</span></div></div></button>`}
+    function gRow(b){const t=T(),c=S.cnt[b.id],ok=c>=b.tar;return `<div class="bg-white border ${ok?'border-liwen-400':'border-amber-200'} rounded-xl p-3 space-y-1.5 shadow-sm"><div class="flex items-center justify-between gap-2"><div class="text-xs font-black">${tx(b.course)}｜${b.title}</div><div class="text-[11px] font-black">${c} / ${b.tar}</div></div>${bar(c,b.tar)}<div class="flex items-center justify-between"><span class="text-[11px] ${ok?'text-liwen-700 font-black':'text-slate-500'}">${ok?'🎉 '+t.formed:t.need+' '+(b.tar-c)+' '+t.copies+'｜'+t.price+' $'+b.price}</span><button onclick="kx.join('${b.id}')" class="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 font-black text-[11px] px-3 py-1.5 rounded-lg">${t.addGroup}</button></div></div>`}
+    function view(){const t=T();
+      if(S.book){const b=BK.find(x=>x.id===S.book);return `<button onclick="kx.back()" class="text-xs font-black text-liwen-700 mb-2">${t.back}</button><div class="grid md:grid-cols-5 gap-3"><div class="md:col-span-3 space-y-2.5"><div class="flex gap-3">${cover(b)}<div><div class="text-[11px] font-black text-liwen-700">${tx(b.course)}｜${b.teacher}｜${b.dept}</div><div class="text-base font-black leading-snug">${b.title}</div><div class="mt-1 text-lg font-black text-rose-600">${t.price} $${b.price}</div><div class="text-[11px] text-slate-600">${t.stock} ${b.stock} ${t.books}｜${t.shelf} ${b.zone}-${b.row}</div></div></div><div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-xs"><div class="font-black text-amber-800 mb-0.5">💬 ${b.teacher}・${t.recommend}</div>${tx(b.q)}</div><div class="bg-white border border-liwen-100 rounded-xl p-2.5 space-y-1"><div class="flex justify-between text-[11px] font-black"><span>${t.group}</span><span>${S.cnt[b.id]} / ${b.tar}</span></div>${bar(S.cnt[b.id],b.tar)}</div><div class="flex gap-2"><button onclick="kx.join('${b.id}')" class="flex-1 bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 font-black text-xs py-2.5 rounded-lg">${t.addGroup}</button><button onclick="kx.qr('${b.id}')" class="flex-1 bg-liwen-700 hover:bg-liwen-600 active:scale-95 text-white font-black text-xs py-2.5 rounded-lg">📱 ${t.pickup}</button></div></div><div class="md:col-span-2">${shelfMap(b.zone)}</div></div>`}
+      if(S.view==='home'){const nx=EV.slice(0,3);return `<div class="rounded-2xl bg-gradient-to-br from-liwen-700 to-liwen-500 text-white p-4 relative overflow-hidden"><div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-amber-300/30"></div><div class="text-lg font-black">${t.hello}</div><div class="text-xs text-liwen-50 mt-0.5">${t.sub}</div><div class="mt-2 inline-flex items-center gap-1 bg-white/15 rounded-full px-2.5 py-1 text-[11px] font-bold">🔥 ${tx(EV[0].t)}｜${EV[0].time}</div></div>
+      <div class="grid grid-cols-4 gap-2 mt-3">${[['📅','events'],['🎓','teachers'],['🛒','group'],['🔎','find']].map((x,i)=>`<button onclick="kx.nav('${x[1]}')" class="bg-white border border-liwen-100 rounded-xl py-3 shadow-sm hover:border-amber-400 active:scale-95 transition"><div class="text-2xl">${x[0]}</div><div class="text-[11px] font-black mt-0.5">${t.tiles[i]}</div></button>`).join('')}</div>
+      <div class="flex items-center justify-between mt-3 mb-1.5"><b class="text-sm">${t.nextEvt}</b><button onclick="kx.nav('events')" class="text-[11px] font-black text-liwen-700">${t.seeAll}</button></div><div class="space-y-2">${nx.map(evCard).join('')}</div>
+      <div class="flex items-center justify-between mt-3 mb-1.5"><b class="text-sm">${t.tPick}</b><button onclick="kx.nav('teachers')" class="text-[11px] font-black text-liwen-700">${t.seeAll}</button></div><div class="grid md:grid-cols-3 gap-2">${BK.slice(0,3).map(bkCard).join('')}</div>
+      <div class="flex items-center justify-between mt-3 mb-1.5"><b class="text-sm">${t.gNow}</b><button onclick="kx.nav('group')" class="text-[11px] font-black text-liwen-700">${t.seeAll}</button></div><div class="space-y-2">${BK.slice(0,2).map(gRow).join('')}</div>`}
+      if(S.view==='events'){const ty=['all',...Object.keys(t.types)];return `<div class="flex flex-wrap gap-1.5 mb-2">${ty.map(k=>`<button onclick="kx.filter('${k}')" class="px-3 py-1.5 rounded-full text-[11px] font-black border ${S.filter===k?'bg-liwen-700 text-white border-liwen-700':'bg-white text-slate-600 border-slate-200'}">${k==='all'?t.all:t.types[k]}</button>`).join('')}</div><div class="space-y-2">${EV.filter(e=>S.filter==='all'||e.type===S.filter).map(evCard).join('')}</div>`}
+      if(S.view==='teachers'){return `<div class="grid md:grid-cols-2 gap-2">${BK.map(bkCard).join('')}</div>`}
+      if(S.view==='group'){return `<div class="space-y-2">${BK.map(gRow).join('')}</div>`}
+      if(S.view==='find'){const q=S.q.trim().toLowerCase();const r=q?BK.filter(b=>(b.title+b.teacher+b.dept+Object.values(b.course).join('')).toLowerCase().includes(q)):BK;return `<input id="kxq" value="${S.q.replace(/"/g,'')}" oninput="kx.search(this.value)" placeholder="${t.search}" class="w-full border-2 border-liwen-200 focus:border-amber-400 outline-none rounded-xl px-3 py-2.5 text-sm mb-2"/><div class="grid md:grid-cols-2 gap-2">${r.length?r.map(bkCard).join(''):`<div class="text-xs text-slate-500 p-3">${t.resultNone}</div>`}</div>`}
+    }
+    function render(){const el=root();if(!el)return;const t=T();const keep=el.querySelector('#kxbody'),st=keep?keep.scrollTop:0;const hadQ=document.activeElement&&document.activeElement.id==='kxq';
+      const navs=[['home','🏠'],['events','📅'],['teachers','🎓'],['group','🛒'],['find','🔎']];
+      el.innerHTML=`<div class="flex items-center justify-between bg-white border-b border-liwen-100 px-3 py-2 gap-2"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-liwen-700 text-white font-black flex items-center justify-center text-sm">麗</div><div class="leading-tight"><div class="text-sm font-black">${t.brand}</div><div class="text-[10px] text-liwen-700 font-bold">${t.branch}</div></div></div><div class="flex items-center gap-1 text-[11px] font-black">${[['zh','繁中'],['en','EN'],['vi','Tiếng Việt'],['id','Bahasa']].map(l=>`<button onclick="kx.lang('${l[0]}')" class="px-2 py-1 rounded-md ${S.lang===l[0]?'bg-liwen-700 text-white':'bg-liwen-50 text-liwen-800 hover:bg-liwen-100'}">${l[1]}</button>`).join('')}</div><div id="kxclock" class="hidden sm:block text-right text-[11px] font-black text-slate-600"></div></div>
+      <div class="flex-1 flex flex-col sm:flex-row min-h-0"><div class="order-2 sm:order-1 flex sm:flex-col gap-1 bg-white border-t sm:border-t-0 sm:border-r border-liwen-100 p-1.5 sm:w-[104px] shrink-0">${navs.map(n=>`<button onclick="kx.nav('${n[0]}')" class="flex-1 sm:flex-none flex sm:flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 sm:py-2.5 text-[10px] font-black ${S.view===n[0]&&!S.book?'bg-liwen-700 text-white':'text-slate-600 hover:bg-liwen-50'}"><span class="text-lg">${n[1]}</span><span class="leading-tight text-center">${t[n[0]]}</span></button>`).join('')}</div><div id="kxbody" class="order-1 sm:order-2 flex-1 overflow-y-auto no-scrollbar p-3">${view()}</div></div>
+      ${S.modal?modal():''}<div id="kxtoast" class="absolute left-1/2 -translate-x-1/2 bottom-16 bg-slate-900 text-white text-xs font-black px-4 py-2 rounded-full shadow-lg opacity-0 transition pointer-events-none"></div>
+      ${S.attract?attract():''}`;
+      const nb=el.querySelector('#kxbody');if(nb)nb.scrollTop=st;if(hadQ){const q=$('kxq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}clock()}
+    function modal(){const t=T(),m=S.modal;return `<div class="absolute inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-20" onclick="kx.close()"><div class="bg-white rounded-2xl p-5 text-center max-w-xs w-full space-y-2" onclick="event.stopPropagation()"><div class="text-sm font-black text-liwen-800">${t.qrTitle}</div><div class="text-[11px] text-slate-500">${m.sub}</div><div class="flex justify-center">${qr(m.seed)}</div><div class="text-xs font-black">${t.ticket}：<span class="text-amber-600 text-lg">${m.no}</span></div><button onclick="kx.close()" class="w-full bg-liwen-700 text-white font-black text-xs py-2 rounded-lg">${t.close}</button></div></div>`}
+    function attract(){const t=T();return `<div onclick="kx.start()" class="absolute inset-0 z-30 bg-gradient-to-br from-liwen-900 via-liwen-700 to-liwen-500 text-white flex flex-col items-center justify-center text-center p-6 cursor-pointer"><div class="w-16 h-16 rounded-2xl bg-white text-liwen-700 text-3xl font-black flex items-center justify-center mb-3">麗</div><div class="text-2xl font-black">${t.brand}</div><div class="text-sm text-liwen-100 mt-1 max-w-sm">${t.attract}</div><div class="mt-6 px-6 py-3 rounded-full bg-amber-400 text-slate-900 font-black animate-pulse">👆 ${t.touch}</div><div class="mt-4 flex gap-3 text-[11px] text-liwen-100">繁中｜English｜Tiếng Việt｜Bahasa Indonesia</div></div>`}
+    function clock(){const c=$('kxclock');if(!c)return;const d=new Date();c.innerHTML=`${d.getMonth()+1}/${d.getDate()}<br><span class="text-sm">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span>`}
+    function toast(m){const e=$('kxtoast');if(!e)return;e.textContent=m;e.style.opacity=1;setTimeout(()=>{const x=$('kxtoast');if(x)x.style.opacity=0},2200)}
+    function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{S=fresh();render()},60000)}
+    let n=0;const code=()=>'#'+String.fromCharCode(65+(n%26))+String(10+(++n*7)%90);
+    window.kx={
+      start(){S.attract=false;render();idle()},
+      lang(l){S.lang=l;render()},nav(v){S.view=v;S.book=null;render()},back(){S.book=null;render()},
+      filter(k){S.filter=k;render()},book(id){S.book=id;render();const b=$('kxbody');if(b)b.scrollTop=0},
+      search(v){S.q=v;render()},close(){S.modal=null;render()},
+      reg(id){if(S.reg[id]||!S.seats[id])return;S.reg[id]=1;S.seats[id]--;const e=EV.find(x=>x.id===id);S.modal={seed:'ev'+id,no:code(),sub:tx(e.t)};render();toast(T().toastEvt)},
+      join(id){const b=BK.find(x=>x.id===id);if(S.cnt[id]<b.tar+3)S.cnt[id]++;render();toast(T().toastJoin+' '+code())},
+      qr(id){const b=BK.find(x=>x.id===id);S.modal={seed:'bk'+id,no:code(),sub:b.title};render()}
+    };
+    window.kxEnter=function(){if(!root())return;S=fresh();render();};
+    document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#kx'))idle()},true);
+    function boot(){S=fresh();render();clearInterval(clockT);clockT=setInterval(clock,20000)}
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  })();
+  </script>
 
 </body>
 </html>
