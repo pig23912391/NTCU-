@@ -106,8 +106,8 @@
     <button onclick="goToSlide(8)" id="sideDot-8" title="Part 3-2" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all cursor-pointer"></button>
   </div>
 
-  <!-- Slide 0: 總覽封面 ＋ 四大策略藍圖燈箱檢視器（圖 1 ~ 圖 4） -->
-  <section id="slide-0" data-slide="0" data-part="0" data-label="往下滑：Part 1 步驟 1/3" class="snap-slide flex flex-col justify-center bg-gradient-to-br from-liwen-900 via-liwen-800 to-liwen-600 text-white px-4 py-8 overflow-hidden">
+  <!-- Slide 0: 總覽封面 ＋ 滿版上下分割策略藍圖檢視器 -->
+  <section id="slide-0" data-slide="0" data-part="0" data-label="往下滑：Part 1 步驟 1/3" class="snap-slide flex flex-col justify-center bg-gradient-to-br from-liwen-900 via-liwen-800 to-liwen-600 text-white px-3 sm:px-4 py-6 overflow-hidden">
     <div class="hero-blob w-72 h-72 bg-amber-400 -top-10 -left-10" data-parallax="0.35"></div>
     <div class="hero-blob w-96 h-96 bg-liwen-400 bottom-0 right-0" data-parallax="-0.25"></div>
     <div class="max-w-5xl mx-auto w-full space-y-5 relative" data-parallax="0.12" id="heroInner">
@@ -116,83 +116,97 @@
         <span>2026 InnoConnect+ 全國服務創新跨界共創大賽｜互動式原型展示</span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-        <!-- 左側：願景定位與三大執行軸線 -->
-        <div class="lg:col-span-7 space-y-4">
-          <h1 class="text-2xl sm:text-3xl font-black leading-snug">
-            從校園書局到大學生四年學習陪伴平台：<br />
-            <span class="text-amber-300">出版 × 經銷 × 門市 × 電商</span> OMO 整合
-          </h1>
-          <p class="text-xs sm:text-sm text-liwen-50 leading-relaxed">
-            不搬動書架、不強制增設座位，以大一新生首次購書為起點，串聯學長姐同儕信任、系學會迎新合作與麗文校園通 App 2.0，打造陪伴大學生四年的知識服務入口。
-          </p>
+      <div class="space-y-2.5">
+        <h1 class="text-2xl sm:text-3xl font-black leading-snug">
+          從校園書局到大學生四年學習陪伴平台：<br />
+          <span class="text-amber-300">出版 × 經銷 × 門市 × 電商</span> OMO 整合
+        </h1>
+        <p class="text-xs sm:text-sm text-liwen-50 leading-relaxed max-w-3xl">
+          不搬動書架、不強制增設座位，以大一新生首次購書為起點，串聯學長姐同儕信任、系學會迎新合作與麗文校園通 App 2.0，打造陪伴大學生四年的知識服務入口。
+        </p>
+      </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-            <button onclick="goToSlide(1)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-3.5 transition cursor-pointer">
-              <div class="text-[11px] font-black text-amber-300">PART 01｜3 步驟</div>
-              <div class="text-sm font-black mt-0.5">門市學長姐選書人</div>
-              <p class="text-[11px] text-liwen-100 mt-1">胸前小識別牌、主動問書、壁掛觸控面板與掃碼綁定。</p>
+      <!-- 全寬滿版策略藍圖檢視器（佔滿手機與桌面寬度，自動上下分割顯示） -->
+      <div class="bg-white/12 backdrop-blur-md border border-white/25 rounded-3xl p-3 sm:p-4 space-y-3 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>策略藍圖滿版瀏覽（可切換上下半部裁切視角，文字超清晰）</span>
+          </span>
+          <span id="blueprintCounter" class="text-[11px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full text-white">藍圖 1 / 4</span>
+        </div>
+
+        <!-- 第一排：四大藍圖主題切換 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs font-black">
+          <button onclick="switchBlueprint(0)" id="bpTab-0" class="py-2 px-2 rounded-xl bg-amber-400 text-slate-950 transition cursor-pointer shadow-xs">① 企業資源整合</button>
+          <button onclick="switchBlueprint(1)" id="bpTab-1" class="py-2 px-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">② 四年學習旅程</button>
+          <button onclick="switchBlueprint(2)" id="bpTab-2" class="py-2 px-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">③ 人物誌洞察</button>
+          <button onclick="switchBlueprint(3)" id="bpTab-3" class="py-2 px-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">④ 利害關係生態</button>
+        </div>
+
+        <!-- 第二排：上半部 / 下半部 / 完整全圖 滿版分割切換 -->
+        <div class="flex items-center justify-between gap-2 bg-slate-950/30 p-1.5 rounded-2xl">
+          <div class="grid grid-cols-3 gap-1 flex-1 text-[11px] font-black">
+            <button onclick="switchBpSlice('top')" id="bpSlice-top" class="py-1.5 px-2 rounded-xl bg-white text-liwen-900 shadow-xs transition cursor-pointer">
+              ▲ 上半部（核心架構）
             </button>
-            <button onclick="goToSlide(4)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-3.5 transition cursor-pointer">
-              <div class="text-[11px] font-black text-amber-300">PART 02｜3 步驟</div>
-              <div class="text-sm font-black mt-0.5">系學會迎新團體碼</div>
-              <p class="text-[11px] text-liwen-100 mt-1">迎新茶會推廣，新生滿 $399 折 $30，回饋入採購基金。</p>
+            <button onclick="switchBpSlice('bottom')" id="bpSlice-bottom" class="py-1.5 px-2 rounded-xl text-white hover:bg-white/15 transition cursor-pointer">
+              ▼ 下半部（價值與優勢）
             </button>
-            <button onclick="goToSlide(7)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-3.5 transition cursor-pointer">
-              <div class="text-[11px] font-black text-amber-300">PART 03｜2 步驟</div>
-              <div class="text-sm font-black mt-0.5">App 2.0 架構與實機</div>
-              <p class="text-[11px] text-liwen-100 mt-1">四語系切換、首頁推薦碼、25 店平日預約、點數折抵。</p>
+            <button onclick="switchBpSlice('full')" id="bpSlice-full" class="py-1.5 px-2 rounded-xl text-white hover:bg-white/15 transition cursor-pointer">
+              ⤢ 完整全圖
             </button>
           </div>
         </div>
 
-        <!-- 右側：四大策略藍圖資訊圖卡切換與放大器（整合圖 1 ~ 圖 4） -->
-        <div class="lg:col-span-5 bg-white/12 backdrop-blur-md border border-white/25 rounded-3xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-black text-amber-300 flex items-center gap-1">
-              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-              策略藍圖與生態系圖卡（點擊可放大）
-            </span>
-            <span id="blueprintCounter" class="text-[10px] font-bold text-liwen-100">1 / 4</span>
+        <!-- 滿版大圖視窗（手機版直接佔滿寬度，16:10 黃金閱讀比例） -->
+        <div id="bpViewport" class="relative w-full bg-white rounded-2xl overflow-hidden border-2 border-white/50 shadow-inner aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center">
+          <img
+            id="blueprintImg"
+            src="麗文校園學習生態整合圖-1.png"
+            alt="麗文企業資源整合圖"
+            class="w-full h-full object-cover object-[50%_22%] transition-all duration-500"
+            onerror="this.classList.add('hidden'); document.getElementById('bpFallback').classList.remove('hidden');"
+          />
+          <div id="bpFallback" class="hidden p-4 text-center text-slate-700 text-xs space-y-1">
+            <div class="font-black text-liwen-800" id="bpFallbackTitle">麗文企業資源整合圖</div>
+            <div class="text-[11px] text-slate-500" id="bpFallbackFile">請將圖檔置於同資料夾：麗文校園學習生態整合圖-1.png</div>
           </div>
 
-          <!-- 四分頁切換按鈕 -->
-          <div class="grid grid-cols-4 gap-1 text-[10px] font-black">
-            <button onclick="switchBlueprint(0)" id="bpTab-0" class="py-1.5 px-1 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer truncate">① 資源整合</button>
-            <button onclick="switchBlueprint(1)" id="bpTab-1" class="py-1.5 px-1 rounded-lg bg-white/10 text-white hover:bg-white/20 transition cursor-pointer truncate">② 四年旅程</button>
-            <button onclick="switchBlueprint(2)" id="bpTab-2" class="py-1.5 px-1 rounded-lg bg-white/10 text-white hover:bg-white/20 transition cursor-pointer truncate">③ 人物誌</button>
-            <button onclick="switchBlueprint(3)" id="bpTab-3" class="py-1.5 px-1 rounded-lg bg-white/10 text-white hover:bg-white/20 transition cursor-pointer truncate">④ 生態系</button>
-          </div>
-
-          <!-- 預覽圖框（點擊開啟高清燈箱） -->
-          <div onclick="openLightboxCurrent()" class="group relative bg-white rounded-2xl overflow-hidden border-2 border-white/40 cursor-zoom-in h-[270px] flex items-center justify-center">
-            <img
-              id="blueprintImg"
-              src="麗文校園學習生態整合圖-1.png"
-              alt="麗文企業資源整合圖"
-              class="w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]"
-              onerror="this.classList.add('hidden'); document.getElementById('bpFallback').classList.remove('hidden');"
-            />
-            <div id="bpFallback" class="hidden p-4 text-center text-slate-700 text-xs space-y-1">
-              <div class="font-black text-liwen-800" id="bpFallbackTitle">麗文企業資源整合圖</div>
-              <div class="text-[11px] text-slate-500" id="bpFallbackFile">請將圖檔置於同資料夾：麗文校園學習生態整合圖-1.png</div>
-            </div>
-            <div class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
-              <i data-lucide="maximize-2" class="w-3 h-3 text-amber-300"></i>
-              <span>點擊放大看細節</span>
-            </div>
-          </div>
-
-          <div id="blueprintCaption" class="text-[11px] text-liwen-50 leading-snug">
-            <strong>① 企業資源整合圖：</strong>串聯出版（內容）、經銷（供應）、門市（場域）與電商（數位），打造一站式校園學習服務平台。
-          </div>
+          <!-- 左右快速切換分割按鈕 -->
+          <button onclick="toggleNextBpView()" class="absolute bottom-2.5 right-2.5 bg-slate-900/85 hover:bg-slate-900 text-white text-[11px] font-black px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg cursor-pointer">
+            <span id="bpNextSliceHint">切換看下半部細節 ➔</span>
+          </button>
         </div>
+
+        <div id="blueprintCaption" class="text-xs text-liwen-50 leading-relaxed bg-black/15 px-3 py-2 rounded-xl">
+          <strong>① 企業資源整合圖（上半部）：</strong>串聯出版（內容）、經銷（供應）、門市（場域）與電商（數位）四大核心，打造一站式校園學習服務平台。
+        </div>
+      </div>
+
+      <!-- 三大執行軸線入口 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button onclick="goToSlide(1)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-3.5 transition cursor-pointer">
+          <div class="text-[11px] font-black text-amber-300">PART 01｜3 步驟</div>
+          <div class="text-sm font-black mt-0.5">門市學長姐選書人</div>
+          <p class="text-[11px] text-liwen-100 mt-1">胸前小識別牌、主動問書、壁掛觸控面板與掃碼綁定。</p>
+        </button>
+        <button onclick="goToSlide(4)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-3.5 transition cursor-pointer">
+          <div class="text-[11px] font-black text-amber-300">PART 02｜3 步驟</div>
+          <div class="text-sm font-black mt-0.5">系學會迎新團體碼</div>
+          <p class="text-[11px] text-liwen-100 mt-1">迎新茶會推廣，新生滿 $399 折 $30，回饋入採購基金。</p>
+        </button>
+        <button onclick="goToSlide(7)" class="text-left bg-white/12 hover:bg-white/20 border border-white/25 rounded-2xl p-3.5 transition cursor-pointer">
+          <div class="text-[11px] font-black text-amber-300">PART 03｜2 步驟</div>
+          <div class="text-sm font-black mt-0.5">App 2.0 架構與實機</div>
+          <p class="text-[11px] text-liwen-100 mt-1">四語系切換、首頁推薦碼、25 店平日預約、點數折抵。</p>
+        </button>
       </div>
     </div>
   </section>
 
   <!-- Slide 1: Part 1 步驟 1/3 -->
-  <section id="slide-1" data-slide="1" data-part="1" data-label="往下滑：Part 1 步驟 2/3" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-4 py-6">
+  <section id="slide-1" data-slide="1" data-part="1" data-label="往下滑：Part 1 步驟 2/3" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-3 sm:px-4 py-6">
     <div class="bg-white rounded-3xl shadow-xl border border-liwen-200/80 overflow-hidden max-w-md mx-auto w-full">
       <div class="bg-liwen-800 text-white px-5 py-4 flex flex-col items-start gap-2">
         <div class="flex items-center gap-2">
@@ -241,7 +255,7 @@
   </section>
 
   <!-- Slide 2: Part 1 步驟 2/3（觸控面板互動模擬器） -->
-  <section id="slide-2" data-slide="2" data-part="1" data-label="往下滑：Part 1 步驟 3/3" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-4 py-6">
+  <section id="slide-2" data-slide="2" data-part="1" data-label="往下滑：Part 1 步驟 3/3" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-3 sm:px-4 py-6">
     <div class="bg-white rounded-3xl shadow-sm border border-liwen-200/80 overflow-hidden">
       <div class="bg-liwen-700 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -269,7 +283,6 @@
           </div>
         </div>
 
-        <!-- 真實操作版：門市壁掛觸控螢幕 -->
         <div class="lg:col-span-12 order-1 relative z-10">
           <div class="bg-slate-900 rounded-[28px] p-2.5 sm:p-3 shadow-2xl border-4 border-slate-700 relative">
             <div id="kx" class="relative bg-[#f6faf9] text-slate-800 rounded-2xl overflow-hidden flex flex-col h-[640px] sm:h-[600px] select-none"></div>
@@ -283,8 +296,8 @@
     </div>
   </section>
 
-  <!-- Slide 3: Part 1 步驟 3/3（銜接 Part 2） -->
-  <section id="slide-3" data-slide="3" data-part="1" data-label="Part 1 完成！往下滑進入 Part 2 ➔" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-4 py-6">
+  <!-- Slide 3: Part 1 步驟 3/3 -->
+  <section id="slide-3" data-slide="3" data-part="1" data-label="Part 1 完成！往下滑進入 Part 2 ➔" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-3 sm:px-4 py-6">
     <div class="bg-white rounded-3xl shadow-sm border border-liwen-200/80 overflow-hidden">
       <div class="bg-liwen-800 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -323,7 +336,7 @@
   </section>
 
   <!-- Slide 4: Part 2 步驟 1/3 -->
-  <section id="slide-4" data-slide="4" data-part="2" data-label="往下滑：Part 2 步驟 2/3" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-4 py-6">
+  <section id="slide-4" data-slide="4" data-part="2" data-label="往下滑：Part 2 步驟 2/3" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-3 sm:px-4 py-6">
     <div class="bg-white rounded-3xl shadow-xl border border-amber-200 overflow-hidden max-w-md mx-auto w-full">
       <div class="bg-amber-600 text-white px-5 py-4 flex flex-col items-start gap-2">
         <div class="flex items-center gap-2">
@@ -356,58 +369,72 @@
     </div>
   </section>
 
-  <!-- Slide 5: Part 2 步驟 2/3（整合圖 5：全民校園大使與系學會合作機制） -->
-  <section id="slide-5" data-slide="5" data-part="2" data-label="往下滑：Part 2 步驟 3/3" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-4 py-6">
+  <!-- Slide 5: Part 2 步驟 2/3（滿版上下分割檢視圖 5：全民校園大使制度） -->
+  <section id="slide-5" data-slide="5" data-part="2" data-label="往下滑：Part 2 步驟 3/3" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-3 sm:px-4 py-6">
     <div class="bg-white rounded-3xl shadow-sm border border-amber-200 overflow-hidden">
       <div class="bg-amber-600 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="bg-white text-amber-900 text-[10px] font-black px-2 py-0.5 rounded">PART 02｜步驟 2 / 3</span>
           <h2 class="text-sm sm:text-base font-black">全民校園大使制度 × 系學會採購基金運作機制</h2>
         </div>
-        <span class="text-[11px] text-amber-100">點數入專戶・無多層分潤・不發放現金</span>
+        <span class="text-[11px] text-amber-100">滿版分段瀏覽・字體清晰免縮放</span>
       </div>
-      <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center text-xs">
-        <!-- 左側：圖 5 資訊圖卡縮圖（點擊放大） -->
-        <div class="lg:col-span-5">
-          <div onclick="openLightbox('全民校園大使制度資訊圖卡-5.png', '全民校園大使制度與系學會合作機制圖卡')" class="group relative bg-amber-50/50 border-2 border-amber-200 rounded-2xl overflow-hidden cursor-zoom-in h-[340px] flex items-center justify-center">
-            <img
-              src="全民校園大使制度資訊圖卡-5.png"
-              alt="全民校園大使制度資訊圖卡"
-              class="w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]"
-              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-            />
-            <div class="hidden p-4 text-center text-slate-600 space-y-1">
-              <div class="font-black text-amber-900">全民校園大使制度資訊圖卡</div>
-              <div class="text-[11px]">請確認同資料夾內有：全民校園大使制度資訊圖卡-5.png</div>
-            </div>
-            <div class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
-              <i data-lucide="maximize-2" class="w-3 h-3 text-amber-300"></i>
-              <span>點擊放大檢視制度圖卡</span>
-            </div>
+
+      <div class="p-3.5 sm:p-6 space-y-4">
+        <!-- 上下半部切換控制列 -->
+        <div class="flex items-center justify-between gap-2 bg-amber-50 border border-amber-200 p-1.5 rounded-2xl">
+          <div class="grid grid-cols-3 gap-1 flex-1 text-[11px] font-black">
+            <button onclick="switchAmbSlice('top')" id="ambSlice-top" class="py-1.5 px-2 rounded-xl bg-amber-600 text-white shadow-xs transition cursor-pointer">
+              ▲ 上半部（大使任務與分級）
+            </button>
+            <button onclick="switchAmbSlice('bottom')" id="ambSlice-bottom" class="py-1.5 px-2 rounded-xl text-amber-950 hover:bg-amber-100 transition cursor-pointer">
+              ▼ 下半部（點數與系學會回饋）
+            </button>
+            <button onclick="switchAmbSlice('full')" id="ambSlice-full" class="py-1.5 px-2 rounded-xl text-amber-950 hover:bg-amber-100 transition cursor-pointer">
+              ⤢ 完整全圖
+            </button>
           </div>
         </div>
 
-        <!-- 右側：三層機制與合規重點 -->
-        <div class="lg:col-span-7 space-y-3">
-          <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-3.5">
-            <div class="font-black text-liwen-950 text-sm">1. 人人都是大使（含外校生與境外生）</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">免加入費、不需先消費即可取得個人推薦碼；僅計算「直接推薦一層」且過退貨期才發放點數，排除自推與多層傳銷疑慮。</p>
+        <!-- 滿版大圖視窗（佔滿手機版面） -->
+        <div id="ambViewport" class="relative w-full bg-amber-50/40 rounded-2xl overflow-hidden border-2 border-amber-200 aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center">
+          <img
+            id="ambassadorImg"
+            src="全民校園大使制度資訊圖卡-5.png"
+            alt="全民校園大使制度資訊圖卡"
+            class="w-full h-full object-cover object-[50%_20%] transition-all duration-500"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden p-4 text-center text-slate-600 space-y-1">
+            <div class="font-black text-amber-900">全民校園大使制度資訊圖卡</div>
+            <div class="text-[11px]">請確認同資料夾內有：全民校園大使制度資訊圖卡-5.png</div>
           </div>
-          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5">
-            <div class="font-black text-amber-950 text-sm">2. 回饋自動累積為「系學會採購基金」</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">新生透過系學會推薦碼買書或 3C，每筆滿額回饋 6,000 點（約 NT$20）自動匯入<strong>系學會專屬採購基金帳號</strong>，幹部不經手現金。</p>
+          <button onclick="toggleNextAmbView()" class="absolute bottom-2.5 right-2.5 bg-slate-900/85 hover:bg-slate-900 text-white text-[11px] font-black px-3 py-1.5 rounded-full shadow-lg cursor-pointer">
+            <span id="ambNextSliceHint">切換看下半部回饋循環 ➔</span>
+          </button>
+        </div>
+
+        <!-- 三大合規重點摘要 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-3">
+            <div class="font-black text-liwen-950">1. 人人皆可當大使（含外校生）</div>
+            <p class="text-slate-700 mt-1">免加入費、不需先消費即可取得個人推薦碼；僅計算「直接推薦一層」且過退貨期發點。</p>
           </div>
-          <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-3.5">
-            <div class="font-black text-liwen-950 text-sm">3. 基金 100% 回流麗文體系內循環</div>
-            <p class="text-slate-700 mt-1 leading-relaxed">採購基金僅限於麗文門市或線上商城折抵商品（設有每學期上限），不轉現金，帶動社團大宗物資採購。</p>
+          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3">
+            <div class="font-black text-amber-950">2. 回饋入「系學會採購基金」</div>
+            <p class="text-slate-700 mt-1">新生透過團體碼滿額購書或 3C，每筆 6,000 點（約 NT$20）入專戶，幹部不經手現金。</p>
+          </div>
+          <div class="bg-liwen-50/70 border border-liwen-200 rounded-2xl p-3">
+            <div class="font-black text-liwen-950">3. 100% 體系內物資兌換</div>
+            <p class="text-slate-700 mt-1">採購基金限於麗文門市或商城折抵活動耗材、獎品與歐趴包，不發放現金。</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Slide 6: Part 2 步驟 3/3（採購基金試算＋四大用途＋銜接 Part 3） -->
-  <section id="slide-6" data-slide="6" data-part="2" data-label="Part 2 完成！往下滑進入 Part 3 ➔" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-4 py-6">
+  <!-- Slide 6: Part 2 步驟 3/3 -->
+  <section id="slide-6" data-slide="6" data-part="2" data-label="Part 2 完成！往下滑進入 Part 3 ➔" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-3 sm:px-4 py-6">
     <div class="bg-white rounded-3xl shadow-sm border border-amber-200 overflow-hidden">
       <div class="bg-amber-600 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -471,8 +498,8 @@
     </div>
   </section>
 
-  <!-- Slide 7: Part 3 步驟 1/2（App 2.0 架構解說） -->
-  <section id="slide-7" data-slide="7" data-part="3" data-label="往下滑：Part 3 步驟 2/2（App 實機）" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-4 py-6">
+  <!-- Slide 7: Part 3 步驟 1/2 -->
+  <section id="slide-7" data-slide="7" data-part="3" data-label="往下滑：Part 3 步驟 2/2（App 實機）" class="snap-slide flex flex-col justify-center max-w-5xl mx-auto px-3 sm:px-4 py-6">
     <div class="bg-white rounded-3xl shadow-sm border border-liwen-200/80 overflow-hidden">
       <div class="bg-liwen-800 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -510,10 +537,9 @@
   </section>
 
   <!-- Slide 8: Part 3 步驟 2/2（可滑動點擊的 App 2.0 實機） -->
-  <section id="slide-8" data-slide="8" data-part="3" data-label="回到最上方總覽 ↑" class="snap-slide bg-gradient-to-b from-[#f6faf9] to-liwen-100/60 px-4" style="height:420vh;min-height:420vh">
+  <section id="slide-8" data-slide="8" data-part="3" data-label="回到最上方總覽 ↑" class="snap-slide bg-gradient-to-b from-[#f6faf9] to-liwen-100/60 px-3 sm:px-4" style="height:420vh;min-height:420vh">
     <div id="pinStage" class="max-w-5xl mx-auto w-full flex flex-col lg:flex-row items-center justify-center gap-5 sticky top-[52px] min-h-[calc(100vh-52px)] py-3">
 
-      <!-- 左側操作提示 -->
       <div class="w-full lg:w-[330px] bg-white rounded-3xl p-4 border border-liwen-200 shadow-sm space-y-2.5 shrink-0">
         <span class="bg-liwen-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">PART 03｜步驟 2 / 2 實機體驗</span>
         <h2 class="text-base font-black text-slate-900">麗文校園通 App 2.0 實機</h2>
@@ -602,7 +628,6 @@
                 </div>
               </div>
 
-              <!-- 六宮格 -->
               <div class="bg-white rounded-2xl p-2.5 shadow-xs border border-slate-100">
                 <div class="grid grid-cols-3 gap-2 text-center">
                   <button onclick="openReferralModal()" class="group flex flex-col items-center p-2 rounded-xl bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200/80 transition cursor-pointer">
@@ -651,7 +676,6 @@
                 </div>
               </div>
 
-              <!-- 分頁籤 -->
               <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 <button onclick="switchHomeSubTab('curators')" id="subTab-curators" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-liwen-600 text-white shrink-0 cursor-pointer">學長姐選書</button>
                 <button onclick="switchHomeSubTab('clubs')" id="subTab-clubs" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0 cursor-pointer">系學會/社團</button>
@@ -707,7 +731,6 @@
               </div>
             </div>
 
-            <!-- 揪團與基金分頁 -->
             <div id="view-groups" class="hidden p-3 space-y-3">
               <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs space-y-2">
                 <div class="text-xs font-black text-slate-900">🤝 學長姐選書揪團（平日離峰）</div>
@@ -728,7 +751,6 @@
               </div>
             </div>
 
-            <!-- 線上選物車分頁 -->
             <div id="view-shop" class="hidden p-3 space-y-3">
               <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs space-y-3">
                 <div class="flex items-center justify-between">
@@ -743,7 +765,6 @@
               </div>
             </div>
 
-            <!-- 會員專區分頁 -->
             <div id="view-profile" class="hidden p-3 space-y-3">
               <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs space-y-2">
                 <div class="flex items-center justify-between">
@@ -764,7 +785,6 @@
             </div>
           </main>
 
-          <!-- 底部 5 分頁導覽 -->
           <footer class="bg-white border-t border-slate-200/80 px-2 py-1.5 flex items-center justify-around shrink-0 z-30">
             <button onclick="switchBottomTab('home')" id="bNav-home" class="flex flex-col items-center gap-0.5 text-liwen-700 cursor-pointer">
               <i data-lucide="home" class="w-4 h-4"></i>
@@ -789,7 +809,6 @@
             </button>
           </footer>
 
-          <!-- 推薦碼 Modal -->
           <div id="referralModal" class="hidden absolute inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-end justify-center">
             <div class="bg-white w-full rounded-t-3xl p-4 space-y-3 max-h-[88%] overflow-y-auto">
               <div class="flex items-center justify-between">
@@ -829,7 +848,6 @@
             </div>
           </div>
 
-          <!-- 全台 25 校門市＋排除六日平日預約 Modal -->
           <div id="bookingModal" class="hidden absolute inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-end justify-center">
             <div class="bg-white w-full rounded-t-3xl p-4 space-y-3 max-h-[90%] overflow-y-auto">
               <div class="flex items-center justify-between">
@@ -874,10 +892,10 @@
     </div>
   </section>
 
-  <!-- 全螢幕資訊圖卡燈箱 Modal（支援點擊放大瀏覽高解析圖卡） -->
+  <!-- 全螢幕資訊圖卡燈箱 Modal -->
   <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-4">
     <div class="max-w-3xl w-full flex items-center justify-between text-white mb-2" onclick="event.stopPropagation()">
-      <span id="lightboxTitle" class="text-xs sm:text-sm font-black text-amber-300">策略藍圖檢視</span>
+      <span id="lightboxTitle" class="text-xs sm:text-sm font-black text-amber-300">實景圖檢視</span>
       <button onclick="closeLightbox()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 cursor-pointer">
         <i data-lucide="x" class="w-4 h-4"></i>
         <span>關閉預覽</span>
@@ -900,34 +918,50 @@
     const totalSlides = 9;
     let currentSlideIdx = 0;
 
-    // 四大策略藍圖資料（對應圖 1 ~ 圖 4）
+    // 四大策略藍圖資料（支援上下半部裁切視角，手機全寬滿版清晰閱讀）
     const blueprintSlides = [
       {
         file: '麗文校園學習生態整合圖-1.png',
-        title: '① 麗文企業資源整合圖（出版 × 經銷 × 門市 × 電商）',
-        caption: '<strong>① 企業資源整合圖：</strong>串聯出版（內容）、經銷（供應）、門市（場域）與電商（數位），打造一站式校園學習服務平台。'
+        title: '① 麗文企業資源整合圖',
+        topPos: 'object-[50%_22%]',
+        bottomPos: 'object-[50%_82%]',
+        topCaption: '<strong>① 企業資源整合圖（上半部）：</strong>串聯出版（內容源頭）、經銷（供應網絡）、門市（校園據點）與電商（24 小時數位入口）四大核心。',
+        bottomCaption: '<strong>① 企業資源整合圖（下半部）：</strong>從內容開發 ➔ 商品整合 ➔ 場域體驗 ➔ 數位服務，展現四大競爭優勢與策略定位。',
+        fullCaption: '<strong>① 企業資源整合圖（完整全圖）：</strong>出版 × 經銷 × 門市 × 電商四位一體的完整生態藍圖。'
       },
       {
         file: '麗文大學生四年學習旅程圖-2.png',
-        title: '② 大學生四年學習旅程圖（大一適應 ➔ 大四職涯銜接）',
-        caption: '<strong>② 四年學習旅程圖：</strong>從大一入學選書破冰出發，逐步延伸至專業學習、證照資源與大四職涯轉銜陪伴。'
+        title: '② 大學生四年學習旅程圖',
+        topPos: 'object-[50%_22%]',
+        bottomPos: 'object-[50%_82%]',
+        topCaption: '<strong>② 四年學習旅程圖（上半部）：</strong>從大一入學適應選書破冰，延伸至大二專業探索的階段性服務設計。',
+        bottomCaption: '<strong>② 四年學習旅程圖（下半部）：</strong>銜接大三證照實習準備與大四職涯轉銜，陪伴大學生完整四年成長。',
+        fullCaption: '<strong>② 大學生四年學習旅程圖（完整全圖）：</strong>大一到大學畢業的四階段持續陪伴路徑。'
       },
       {
         file: '大學生人物誌與麗文服務機會-infographic-3.png',
-        title: '③ 大學生人物誌與顧客痛點洞察',
-        caption: '<strong>③ 人物誌與痛點洞察：</strong>針對新鮮探索型（大一）、學習成長型（大二）、國際生（多語需求）與職涯準備型設計差異化服務。'
+        title: '③ 大學生人物誌與服務機會',
+        topPos: 'object-[50%_22%]',
+        bottomPos: 'object-[50%_82%]',
+        topCaption: '<strong>③ 人物誌洞察（上半部）：</strong>針對新鮮探索型（大一阿哲）與學習成長型（大二小晴）的購書痛點與切入點。',
+        bottomCaption: '<strong>③ 人物誌洞察（下半部）：</strong>涵蓋國際生（多語選書需求）與職涯準備型（大四）的差異化服務機會。',
+        fullCaption: '<strong>③ 大學生人物誌與服務機會（完整全圖）：</strong>四大目標客群痛點與對應服務方案總覽。'
       },
       {
         file: '麗文校園利害關係人生態系-4.png',
-        title: '④ 麗文校園利害關係人生態系（多方協作共創價值）',
-        caption: '<strong>④ 利害關係人生態系：</strong>以麗文為樞紐，串連學生、學校、出版社、家長、產業與政府資源，形成多方共贏生態圈。'
+        title: '④ 麗文校園利害關係人生態系',
+        topPos: 'object-[50%_22%]',
+        bottomPos: 'object-[50%_82%]',
+        topCaption: '<strong>④ 利害關係人生態系（上半部）：</strong>以麗文為樞紐，串連學生、學校與出版社的雙向價值交換。',
+        bottomCaption: '<strong>④ 利害關係人生態系（下半部）：</strong>進一步結合家長、產業與政府資源，形成多方共贏的校園知識生態圈。',
+        fullCaption: '<strong>④ 麗文校園利害關係人生態系（完整全圖）：</strong>六大角色共創價值的完整生態網絡。'
       }
     ];
     let currentBlueprintIdx = 0;
+    let currentBpSlice = 'top'; // 'top' | 'bottom' | 'full'
 
-    window.switchBlueprint = function (idx) {
-      currentBlueprintIdx = idx;
-      const item = blueprintSlides[idx];
+    function renderBlueprintView() {
+      const item = blueprintSlides[currentBlueprintIdx];
       if (!item) return;
 
       const img = document.getElementById('blueprintImg');
@@ -936,25 +970,109 @@
       const fbFile = document.getElementById('bpFallbackFile');
       const cap = document.getElementById('blueprintCaption');
       const cnt = document.getElementById('blueprintCounter');
+      const vp = document.getElementById('bpViewport');
+      const hint = document.getElementById('bpNextSliceHint');
 
       if (img) {
         img.classList.remove('hidden');
         img.src = item.file;
         img.alt = item.title;
+
+        // 切換上下半部或完整全圖比例
+        if (currentBpSlice === 'top') {
+          vp.className = 'relative w-full bg-white rounded-2xl overflow-hidden border-2 border-white/50 shadow-inner aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center';
+          img.className = `w-full h-full object-cover ${item.topPos} transition-all duration-500`;
+          if (cap) cap.innerHTML = item.topCaption;
+          if (hint) hint.textContent = '切換看下半部細節 ➔';
+        } else if (currentBpSlice === 'bottom') {
+          vp.className = 'relative w-full bg-white rounded-2xl overflow-hidden border-2 border-white/50 shadow-inner aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center';
+          img.className = `w-full h-full object-cover ${item.bottomPos} transition-all duration-500`;
+          if (cap) cap.innerHTML = item.bottomCaption;
+          if (hint) hint.textContent = '切換看完整全圖 ➔';
+        } else {
+          vp.className = 'relative w-full bg-white rounded-2xl overflow-hidden border-2 border-white/50 shadow-inner aspect-[3/4] max-h-[520px] flex items-center justify-center';
+          img.className = 'w-full h-full object-contain transition-all duration-500';
+          if (cap) cap.innerHTML = item.fullCaption;
+          if (hint) hint.textContent = '切回上半部放大 ➔';
+        }
       }
+
       if (fallback) fallback.classList.add('hidden');
       if (fbTitle) fbTitle.textContent = item.title;
       if (fbFile) fbFile.textContent = `請將圖檔置於同資料夾：${item.file}`;
-      if (cap) cap.innerHTML = item.caption;
-      if (cnt) cnt.textContent = `${idx + 1} / 4`;
+      if (cnt) cnt.textContent = `藍圖 ${currentBlueprintIdx + 1} / 4`;
 
       [0, 1, 2, 3].forEach(i => {
         const tab = document.getElementById(`bpTab-${i}`);
         if (!tab) return;
-        tab.className = i === idx
-          ? 'py-1.5 px-1 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer truncate'
-          : 'py-1.5 px-1 rounded-lg bg-white/10 text-white hover:bg-white/20 transition cursor-pointer truncate';
+        tab.className = i === currentBlueprintIdx
+          ? 'py-2 px-2 rounded-xl bg-amber-400 text-slate-950 transition cursor-pointer shadow-xs'
+          : 'py-2 px-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition cursor-pointer';
       });
+
+      ['top', 'bottom', 'full'].forEach(mode => {
+        const btn = document.getElementById(`bpSlice-${mode}`);
+        if (!btn) return;
+        btn.className = mode === currentBpSlice
+          ? 'py-1.5 px-2 rounded-xl bg-white text-liwen-900 shadow-xs transition cursor-pointer'
+          : 'py-1.5 px-2 rounded-xl text-white hover:bg-white/15 transition cursor-pointer';
+      });
+    }
+
+    window.switchBlueprint = function (idx) {
+      currentBlueprintIdx = idx;
+      currentBpSlice = 'top';
+      renderBlueprintView();
+    };
+
+    window.switchBpSlice = function (mode) {
+      currentBpSlice = mode;
+      renderBlueprintView();
+    };
+
+    window.toggleNextBpView = function () {
+      if (currentBpSlice === 'top') currentBpSlice = 'bottom';
+      else if (currentBpSlice === 'bottom') currentBpSlice = 'full';
+      else currentBpSlice = 'top';
+      renderBlueprintView();
+    };
+
+    // Slide 5 全民校園大使圖卡上下分割控制
+    let currentAmbSlice = 'top';
+    window.switchAmbSlice = function (mode) {
+      currentAmbSlice = mode;
+      const img = document.getElementById('ambassadorImg');
+      const vp = document.getElementById('ambViewport');
+      const hint = document.getElementById('ambNextSliceHint');
+      if (!img || !vp) return;
+
+      if (mode === 'top') {
+        vp.className = 'relative w-full bg-amber-50/40 rounded-2xl overflow-hidden border-2 border-amber-200 aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center';
+        img.className = 'w-full h-full object-cover object-[50%_20%] transition-all duration-500';
+        if (hint) hint.textContent = '切換看下半部回饋循環 ➔';
+      } else if (mode === 'bottom') {
+        vp.className = 'relative w-full bg-amber-50/40 rounded-2xl overflow-hidden border-2 border-amber-200 aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center';
+        img.className = 'w-full h-full object-cover object-[50%_82%] transition-all duration-500';
+        if (hint) hint.textContent = '切換看完整全圖 ➔';
+      } else {
+        vp.className = 'relative w-full bg-amber-50/40 rounded-2xl overflow-hidden border-2 border-amber-200 aspect-[3/4] max-h-[520px] flex items-center justify-center';
+        img.className = 'w-full h-full object-contain transition-all duration-500';
+        if (hint) hint.textContent = '切回上半部放大 ➔';
+      }
+
+      ['top', 'bottom', 'full'].forEach(m => {
+        const btn = document.getElementById(`ambSlice-${m}`);
+        if (!btn) return;
+        btn.className = m === mode
+          ? 'py-1.5 px-2 rounded-xl bg-amber-600 text-white shadow-xs transition cursor-pointer'
+          : 'py-1.5 px-2 rounded-xl text-amber-950 hover:bg-amber-100 transition cursor-pointer';
+      });
+    };
+
+    window.toggleNextAmbView = function () {
+      if (currentAmbSlice === 'top') switchAmbSlice('bottom');
+      else if (currentAmbSlice === 'bottom') switchAmbSlice('full');
+      else switchAmbSlice('top');
     };
 
     window.openLightbox = function (src, title) {
@@ -964,11 +1082,6 @@
       if (img) img.src = src;
       if (tEl) tEl.textContent = title || '圖卡詳細檢視';
       if (modal) modal.classList.remove('hidden');
-    };
-
-    window.openLightboxCurrent = function () {
-      const item = blueprintSlides[currentBlueprintIdx];
-      if (item) window.openLightbox(item.file, item.title);
     };
 
     window.closeLightbox = function () {
@@ -1078,7 +1191,6 @@
       }
     };
 
-    // 系學會採購基金試算
     window.updateClubFundCalc = function (studentCount) {
       const count = parseInt(studentCount, 10) || 150;
       const badge = document.getElementById('clubStudentCountBadge');
@@ -1091,7 +1203,6 @@
       if (fundPtsEl) fundPtsEl.textContent = `${(count * 6000).toLocaleString()} 點`;
     };
 
-    // App 2.0 互動功能
     window.toggleLangMenu = function () {
       const dd = document.getElementById('langDropdown');
       if (dd) dd.classList.toggle('hidden');
@@ -1351,7 +1462,7 @@
     function setupReveal(){
       document.querySelectorAll('.snap-slide').forEach(sec => {
         if (sec.id === 'slide-8') return;
-        const targets = sec.querySelectorAll(':scope .grid > *, :scope img, :scope h1, :scope h2.text-2xl, :scope > div p, :scope .p-4 > p, :scope .bg-gradient-to-r');
+        const targets = sec.querySelectorAll(':scope .grid > *, :scope h1, :scope h2.text-2xl, :scope > div p, :scope .p-4 > p, :scope .bg-gradient-to-r');
         const seen = new Set();
         let i = 0;
         targets.forEach(el => {
